@@ -186,7 +186,7 @@ const PracticeBoard = ({
                   <span>German to English</span>
                 </button>
                 <button onClick={() => handleTestButtonClick("article")}>
-                  <span className={classes.mobileBtn}>Art speed round</span>
+                  <span className={classes.mobileBtn}>Article speed round</span>
                   <span> Article speed round</span>
                 </button>
               </div>

@@ -14,11 +14,19 @@ export const VOCAB_FOODS: VocabEntry[] = [
       der Käse becomes die Käsesorten`,
     },
     sentences: [
-      { de: "SATZ1", en: "SENTENCE1", case: "nom" },
-      { de: "SATZ2", en: "SENTENCE2", case: "acc" },
+      {
+        de: "Der Käse hatte einen entsetzlichen Geruch.",
+        en: "The cheese had a terrible smell.",
+        case: "nom",
+      },
+      {
+        de: "Käsesorten werden nach ihrem Wassergehalt in Gruppen wie Frischkäse, Schnittkäse und Hartkäse unterteilt.",
+        en: "Cheeses (cheese types) are divided into groups like fresh cheese, sliced cheese and hard cheese based on their water content.",
+        case: "nom",
+      },
     ],
-    themes: ["misc"],
-    completed: false,
+    themes: ["food"],
+    completed: true,
   },
   {
     id: 9001,
@@ -36,7 +44,7 @@ export const VOCAB_FOODS: VocabEntry[] = [
       { de: "SATZ1", en: "SENTENCE1", case: "nom" },
       { de: "SATZ2", en: "SENTENCE2", case: "acc" },
     ],
-    themes: ["misc"],
+    themes: ["food", "vegetable"],
     completed: false,
   },
   {
@@ -48,7 +56,7 @@ export const VOCAB_FOODS: VocabEntry[] = [
     hasNoPlural: false,
     weakMasculine: false,
     notes: {
-      miscNote: `Idioms: "Tomaten auf den Augen haben" (lit. to have tomatoes on one's eyes) - to be oblivious to what is going on around you\n`,
+      miscNote: `Idioms: "Tomaten auf den Augen haben" - to be oblivious to what is going on around you\n`,
     },
     sentences: [
       { de: "SATZ1", en: "SENTENCE1", case: "nom" },

@@ -68,6 +68,7 @@ export const THEMES = [
   "time",
   "transportation",
   "travel",
+  "vegetable",
   "vehicles",
   "weather",
   "work",

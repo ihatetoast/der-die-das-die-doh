@@ -9,9 +9,9 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     hasNoPlural: false,
     weakMasculine: false,
     notes: {
-      miscNote: `Idioms: "Zeit totschlagen" (lit: to beat time to death) — to kill/waste time while waiting \n
-        "Kommt Zeit, kommt Rat" (lit. comes time, comes advice) — time will tell\n
-        "Andere Zeiten, andere Sitten" (lit. other times; other morals) - Other times, other manners. / Times change, and customs change with them`,
+      miscNote: `Idioms: "Zeit totschlagen"  — to kill/waste time while waiting; 
+      "Kommt Zeit, kommt Rat" — time will tell; 
+      "Andere Zeiten, andere Sitten" - Other times, other manners. / Times change, and customs change with them`,
       otherEngDefinitions: "term, period",
       compoundWords:
         "Jahreszeit (season), Mahlzeit (meal time), Freizeit (free time), Arbeitszeit (working hours), Schlafenszeit (bedtime)",
@@ -40,6 +40,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     hasNoPlural: false,
     weakMasculine: false,
     notes: {
+      otherEngDefinitions: "husband",
       otherGerDefinitions: "der Mensch",
       miscNote: `Don't confuse Mann with man. The German word "man" is like the English word "one" in "One should wash their hands before eating.".\n
       The German word "(der) Mensch refers to "man" as in "mankind".`,
@@ -47,7 +48,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         "Bergmann (digger), Seemann (sailor), Fachmann (male expert v Fachfrau), Kaufmann (male businessman v Kauffrau), Ehemann (husband).",
     },
     sentences: [
-      { de: "Der Mann stinkt.", en: "The man stinks.", case: "nom" },
+      { de: "Mein Mann stinkt.", en: "My husband stinks.", case: "nom" },
       {
         de: "Ich habe gestern die drei Männer gesehen.",
         en: "I saw the three men yesterday.",
@@ -69,7 +70,8 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
       compoundWords: `Freihand (freehand or hands-free), Rückhand (backhand)`,
       pluralNote:
         "Feminine nouns that are monosyllabic with a or u often add ¨-e like Kuh/Kühe and Nuss/Nüsse.",
-      miscNote: `Idioms: "Hand und Fuß haben" (lit. to have hand and foot) - to make sense\n"Hand aufs Herz" - hand on heart`,
+      miscNote: `Idioms: "Hand und Fuß haben" - to make sense; 
+      "Hand aufs Herz" - hand on heart`,
     },
     sentences: [
       {
@@ -98,7 +100,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
       compoundWords: `Vatertag (Father's Day), Muttertag (Mother's Day), Namenstag (saint's day), Vortag (previous day)`,
       pluralNote:
         "Almost all masculine nouns will add an -e to make it plural.",
-      miscNote: `Idiom: "Man soll den Tag nicht vor dem Abend loben" (lit.One shouldn't praise the day before the evening.) - Don't count your chickens before they hatch.`,
+      miscNote: `Idiom: "Man soll den Tag nicht vor dem Abend loben" - Don't count your chickens before they hatch.`,
     },
     sentences: [
       {
@@ -129,13 +131,14 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         "Kreuzweg (crossroad), Spazierweg (promenade / pedestrian area / walkway)",
       otherGerDefinitions: "die Richtung, die Methode",
       otherEngDefinitions: "path, route, alley, driveway, land, track",
-      miscNote: `Expressions: "den Weg bahnen" (to blaze a trail), "den Weg versperren" (to bar the way)\n
-      "auf kürzestem Weg" (lit. on the shortest way) - as the crow flies, "ein umsändlicher Weg" (a roundabout way)`,
+      miscNote: `Expressions: "den Weg bahnen" (to blaze a trail), "den Weg versperren" (to bar the way); 
+      "auf kürzestem Weg" - as the crow flies; 
+      "ein umsändlicher Weg" (a roundabout way)`,
     },
     sentences: [
       {
-        de: "Der Weg zum erfolg ist oft steinig",
-        en: "The way to success is often rocky",
+        de: "Der Weg zwischen unseren Häusern ist lang.",
+        en: "It's a long way between our houses.",
         case: "nom",
       },
       {
@@ -144,7 +147,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "nom",
       },
     ],
-    themes: ["misc"],
+    themes: ["transportation", "geography"],
     completed: true,
   },
   {
@@ -159,9 +162,9 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
       pluralNote: `Only a few singular neuter nouns ending with -e take -n plural form: das Auge, die Augen; das Interesse die Interessen.`,
       compoundWords:
         "Glupschauge (bulgy eyes, colloquial), Falkenauge (eagle eye, lit falcon eye)",
-      miscNote: `Expressions/idioms: "im Auge behalten - keep an eye on; \n
-      "mit einem blauen Auge davonkommen" (lit. to get away with a blue eye) - get off with a slap on the wrist.\n
-      "ein Auge zudrücken" (lit. press close an eye) - turn a blind eye`,
+      miscNote: `Expressions/idioms: "im Auge behalten - keep an eye on; 
+      "mit einem blauen Auge davonkommen" - get off with a slap on the wrist. 
+      "ein Auge zudrücken" - turn a blind eye`,
     },
     sentences: [
       { de: "Er hat ein blaues Auge", en: "He has a black eye", case: "acc" },
@@ -185,8 +188,8 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     notes: {
       pluralNote: `It's common for feminine nouns that end in -e to take the -n in plural`,
       otherEngDefinitions: "case, item, cause",
-      miscNote: `Expressions/idioms: "gute Sache" - worthy cause; "zur Sache kommen" - come to business; \n
-      "sich erfolversprechenden Sache anschließen" - to climb on the bandwagon\n
+      miscNote: `Expressions/idioms: "gute Sache" - worthy cause; 
+      "zur Sache kommen" - come to business; "sich erfolversprechenden Sache anschließen" - to climb on the bandwagon; 
       "zur Sache gehörig" - relevant, pertinent to VS "nicht zur Sache gehörig" - beside the point`,
     },
     sentences: [
@@ -215,9 +218,9 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     notes: {
       compoundWords:
         "Quatschkopf (silly goose / goofball), Totenkopf (skull and crossbones), Kindskopf (silly person)",
-      miscNote: `"Brett vor dem Kopf haben" (lit. to have a board in front of your head) - to be slow on the update / to be a bit slow\n
-      "jemandem die Haare vom Kopf fressen" (lit. to eat the hair from someone's head) - to eat someone out of house and home\n
-      "nicht auf den Kopf gefallen sein" (lit. didn't fall out of the head) - to be clever`,
+      miscNote: `"Brett vor dem Kopf haben"  - to be slow on the update / to be a bit slow; 
+      "jemandem die Haare vom Kopf fressen" - to eat someone out of house and home; 
+      "nicht auf den Kopf gefallen sein" - to be clever`,
     },
     sentences: [
       {
@@ -243,10 +246,10 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     hasNoPlural: false,
     weakMasculine: false,
     notes: {
-      compoundWords: `Decades: Dreißigerjahre (thirties) 30er Jahre / 30-Jahre (30s), \nSiebzigerjahre (sixties) 60er Jahre / 60-Jahre (60s), etc `,
+      compoundWords: `Decades: Dreißigerjahre (thirties) 30er Jahre / 30-Jahre (30s), Siebzigerjahre (sixties) 60er Jahre / 60-Jahre (60s), etc `,
       pluralNote:
         "Most neuter nouns take the -e plural form. It's a good bet when in doubt.",
-      miscNote: `Expressions/idioms: "Das verflixte siebte Jahr" (lit. the cursed seventh year) - the seven-year itch\n
+      miscNote: `Expressions/idioms: "Das verflixte siebte Jahr" - the seven-year itch; 
       "in die Jahre kommen" (come into the years) - to get on in years, to become outdated`,
     },
     sentences: [
@@ -256,9 +259,9 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "nom",
       },
       {
-        de: "Ich habe dreißig Jahre in Wien gewohnt.",
-        en: "I lived in Vienna for 30 years.",
-        case: "acc",
+        de: "Januar ist der erste Monat des Jahres.",
+        en: "January is the first month of the year.",
+        case: "gen",
       },
     ],
     themes: ["time"],
@@ -273,9 +276,9 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     hasNoPlural: false,
     weakMasculine: false,
     notes: {
-      miscNote: `Expressions/idioms: "das Zimmer hüten" (lit. to guard the room) - to stay in bed because you're sick\n
-      "Geh auf dein Zimmer!" (lit. go onto your room) - Go to your room (a parental favourite)\n
-      "Diese Zimmer stehen Ihnen zur Verfügung" (lit. these rooms stand to you to the disposal) - These rooms are available for you to use / for your disposal.`,
+      miscNote: `Expressions/idioms: "das Zimmer hüten" - to stay in bed because you're sick; 
+      "Geh auf dein Zimmer!" - Go to your room (a parental favourite); 
+      "Diese Zimmer stehen Ihnen zur Verfügung" - These rooms are available for you to use / for your disposal.`,
       compoundWords:
         "Wohnzimmer (living room), Ankleidezimmer (dressing room), Mansardenzimmer (attic room).",
     },
@@ -305,9 +308,9 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     notes: {
       pluralNote:
         "Most feminine nouns that are monosyllabic with an a or u (and some t sound) add ¨-e",
-      miscNote: `"nicht vor meiner Tür!" (lit. not in front of my door) - not in my backyard / NIMBY \n
-      "Mach di Tür von außen zu" (lit. close your door from the outside) - Don't let hte door hit you on the way out!\n
-      "bei jemandem offene Türen einrennen - (lit. to run into someone's open doors) - to preach to the converted (UK) / to the choir (US)`,
+      miscNote: `"nicht vor meiner Tür!" - not in my backyard / NIMBY; 
+      "Mach di Tür von außen zu" - Don't let the door hit you on the way out! 
+      "bei jemandem offene Türen einrennen" - to preach to the converted (UK) / to the choir (US)`,
       compoundWords:
         "Flügeltür (swing door), Hintertür (back door), Hecktür (tail gate).",
     },
@@ -392,7 +395,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
       {
         de: "Meine Mutter spricht drei Sprachen.",
         en: "My mother speaks three languages.",
-        case: "acc",
+        case: "nom",
       },
       {
         de: "Ich liebe meine Mutter.",
@@ -407,12 +410,17 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     id: 15,
     eng: "people",
     article: "die",
-    noun: "Leute",
+    noun: "no singular",
     plural: "Leute",
     hasNoPlural: false,
     hasNoSingular: true,
     weakMasculine: false,
-    notes: { pluralNote: "Exists only in plural form." },
+    notes: {
+      compoundWords: `Arbeitsleute (workmen, laborers), deutsche/französische/thailändische Landsleute (fellow Germans/French/Thais)`,
+      miscNote: `Expressions/idioms: "Kleider machen Leute" - Clothes make the man / Fine feathers make fine birds; 
+      "Hinterm Berge wohnen auch Leute" - You're not the only pebble on the beach`,
+      pluralNote: "Exists only in plural form.",
+    },
     sentences: [
       {
         de: "Mehr als fünftausend Leute waren bei dem Konzert.",
@@ -524,6 +532,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     hasNoPlural: false,
     weakMasculine: false,
     notes: {
+      otherEngDefinitions: "lifetime",
       pluralNote:
         'When meaning "living", there is no plural (eg. high living / luxuriöses Leben',
     },
@@ -539,7 +548,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "dat",
       },
     ],
-    themes: ["misc"],
+    themes: ["family", "religion"],
     completed: true,
   },
   {
@@ -553,8 +562,8 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     notes: {
       compoundWords:
         "Silberrücken (silverback / older male gorilla), Rundrücken (hunchback)",
-      miscNote: `"jemandem in den Rücken fallen" (lit. to fall on someone's back) - to backstab someone / to stab someone in the back\n
-"jemandem den Rücken stärken" (lit. to strengthen someone's back) - to have someone's back.`,
+      miscNote: `"jemandem in den Rücken fallen" - to backstab someone / to stab someone in the back; 
+      "jemandem den Rücken stärken" - to have someone's back.`,
     },
     sentences: [
       {
@@ -635,12 +644,12 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     sentences: [
       { de: "Es ist ein cooler Ort.", en: "It's a cool place.", case: "nom" },
       {
-        de: "Ist Freiheit ein Ort oder eine Idee?",
-        en: "Is freedom a place or an idea?",
+        de: "Es gibt viele schöne Orte in Österreich.",
+        en: "There are many beautiful places in Austria.",
         case: "nom",
       },
     ],
-    themes: ["misc"],
+    themes: ["geography"],
     completed: true,
   },
   {
@@ -652,7 +661,8 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     hasNoPlural: false,
     weakMasculine: true,
     notes: {
-      miscNote: `Idioms: "Da werden Weiber zu Hyänen und die Jungen zu Wölfen" (lit. There, women turn into hyenas and the boys into wolves.) - A dramatic way to describe a scene where chaos, greed, or a frenzy breaks out. From Friedrich Schiller's "Das Lied von der Glocke"; "Ein schwerer Junge" (lit. a heavy boy) - Slang for a hardened criminal.`,
+      miscNote: `Idioms: "Da werden Weiber zu Hyänen und die Jungen zu Wölfen" - A dramatic way to describe a scene where chaos, greed, or a frenzy breaks out. From Friedrich Schiller's "Das Lied von der Glocke"; 
+      "Ein schwerer Junge" - Slang for a hardened criminal.`,
       weakMascHint: "Nouns ending in '-e' (people, animals)",
       compoundWords:
         "Bäckerjunge (baker's boy ~ apprentice), Gassenjungen (raggamuffin), Strichjunge (hustler, male sex worker).",
@@ -720,7 +730,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "dat",
       },
     ],
-    themes: ["misc"],
+    themes: ["geography"],
     completed: true,
   },
   {
@@ -794,7 +804,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "dat",
       },
     ],
-    themes: ["misc"],
+    themes: ["education", "social"],
     completed: true,
   },
   {
@@ -863,8 +873,8 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     },
     sentences: [
       {
-        de: "Mein Opa ist immer zu Fuß zur Schule gegangen.",
-        en: "My grandpa always went to school by foot.",
+        de: "Die Stadt liegt am Fuß des Berges.",
+        en: "The city lies at the foot of the mountain.",
         case: "dat",
       },
       {
@@ -873,7 +883,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "dat",
       },
     ],
-    themes: ["body"],
+    themes: ["body", "geography"],
     completed: true,
   },
   {
@@ -888,15 +898,15 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
       compoundWords:
         "Abwasser (effluent), Badewasser (bathw water), Mineralwasser (mineral water).",
       pluralNote: `Usually uncountable, but can be made plural in two ways. 
-      \nDie Wasser: Used in a formal or poetic way to mean large bodies of water, oceans, or seas (like the English "waters") and found in set phrases, such as "mit allen Wassern gewaschen" (to be street-smart or cunning). 
+      \ndie Wasser: Used in a formal or poetic way to mean large bodies of water, oceans, or seas and found in set phrases, such as "mit allen Wassern gewaschen" (to be street-smart or cunning). 
       \ndie Wässer: Used when talking about different kinds or brands of liquid, medicinal lotions, colognes, or types of schnapps/brandy, and is more common in technical, commercial, or medical contexts when sorting distinct types of fluid
-      \nIn test mode, use "Wasser".`,
+      \nIn this app, use "Wasser".`,
     },
     sentences: [
       { de: "Das Wasser kocht.", en: "The water's boiling.", case: "nom" },
       {
-        de: "Ich trinke nur warmes Wasser.",
-        en: "I only drink warm water.",
+        de: "Ein nasses Land braucht kein Wasser.",
+        en: "A wet land needs no water.",
         case: "acc",
       },
     ],
@@ -922,9 +932,9 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "acc",
       },
       {
-        de: "Alle Lichter sind ausgegangen.",
-        en: "All the lights went out.",
-        case: "nom",
+        de: "Jede Pflanze braucht Wasser und Licht.",
+        en: "All plants need water and light.",
+        case: "acc",
       },
     ],
     themes: ["nature", "science"],
@@ -953,7 +963,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "dat",
       },
     ],
-    themes: ["environment"],
+    themes: ["environment", "geography"],
     completed: true,
   },
   {
@@ -1005,10 +1015,10 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "dat",
       },
     ],
-    themes: ["misc"],
+    themes: ["people", "social"],
     completed: true,
   },
-  //KATY YOU ARE HERE
+
   {
     id: 38,
     eng: "window",
@@ -1033,7 +1043,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "acc",
       },
     ],
-    themes: ["misc"],
+    themes: ["home"],
     completed: true,
   },
   {
@@ -1051,7 +1061,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
       {
         de: "Nasse Kleidung klebt am Körper.",
         en: "Wet clothes cling to the body.",
-        case: "nom",
+        case: "dat",
       },
       {
         de: "Der Körper weiß mehr als wir.",
@@ -1059,7 +1069,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "nom",
       },
     ],
-    themes: ["misc"],
+    themes: ["body"],
     completed: true,
   },
   {
@@ -1083,7 +1093,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
       {
         de: "Die Klasse ging über Tische und Bänke.",
         en: "The class went wild.",
-        case: "dat",
+        case: "acc",
       },
     ],
     themes: ["home"],
@@ -1099,13 +1109,13 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     weakMasculine: false,
     notes: {
       compoundWords: `Pattern: Freitagmogen (Friday morning), Sonntagmorgen (Sunday morning)`,
-      miscNote: `Expressions/idioms: "Frühflug am Morgen" (lit. early flight in the morning) - red-eye flight
-      "Was du heute kannst besorgen, das verschiebe nicht auf morgen." (lit. What you can do today, don't put off until tomorrow / There's no time like the present)`,
+      miscNote: `Expressions/idioms: "Frühflug am Morgen" - red-eye flight
+      "Was du heute kannst besorgen, das verschiebe nicht auf morgen." - There's no time like the present)`,
     },
     sentences: [
       {
-        de: "Wir erwarten den Morgen",
-        en: "We expected the morning",
+        de: "Ich mag sonnige Morgen.",
+        en: "I like sunny mornings.",
         case: "acc",
       },
       {
@@ -1163,7 +1173,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "dat",
       },
     ],
-    themes: ["misc"],
+    themes: ["home", "buildings"],
     completed: true,
   },
   {
@@ -1188,10 +1198,10 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
       {
         de: "Es gibt viele Zombies auf der Straße.",
         en: "There are many zombies on the street.",
-        case: "acc",
+        case: "dat",
       },
     ],
-    themes: ["misc"],
+    themes: ["city", "country"],
     completed: true,
   },
   {
@@ -1214,7 +1224,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "acc",
       },
     ],
-    themes: ["misc"],
+    themes: ["buildings", "education"],
     completed: true,
   },
   {
@@ -1236,29 +1246,34 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "nom",
       },
     ],
-    themes: ["misc"],
+    themes: ["weather", "nature", "environment"],
     completed: true,
   },
   {
     id: 47,
-    eng: "floor, soil",
+    eng: "floor",
     article: "der",
     noun: "Boden",
     plural: "Böden",
     hasNoPlural: false,
     weakMasculine: false,
     notes: {
+      otherEngDefinitions: "soil",
       compoundWords: "Dachboden(loft, attic), Sandboden (sandy soil).",
     },
     sentences: [
-      { de: "Er ist im Boden.", en: "He is in the ground.", case: "dat" },
       {
-        de: "Die Böden sind sehr trocken gewesen.",
-        en: "The soils have been very dry.",
-        case: "nom",
+        de: "Sie liegt auf dem Boden.",
+        en: "She is lying on the floor.",
+        case: "dat",
+      },
+      {
+        de: "Deine Brille ist auf den Boden gefallen.",
+        en: "Your glasses fell on the flor.",
+        case: "acc",
       },
     ],
-    themes: ["misc"],
+    themes: ["buildings"],
     completed: true,
   },
   {
@@ -1284,7 +1299,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "acc",
       },
     ],
-    themes: ["misc"],
+    themes: ["time"],
     completed: true,
   },
   {
@@ -1334,7 +1349,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "dat",
       },
     ],
-    themes: ["misc"],
+    themes: ["people", "family"],
     completed: true,
   },
   {
@@ -1471,7 +1486,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "gen",
       },
     ],
-    themes: ["misc"],
+    themes: ["time"],
     completed: true,
   },
   {
@@ -1499,7 +1514,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "nom",
       },
     ],
-    themes: ["misc"],
+    themes: ["art", "education"],
     completed: true,
   },
   {
@@ -1521,7 +1536,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "nom",
       },
     ],
-    themes: ["misc"],
+    themes: ["religion"],
     completed: true,
   },
   {
@@ -1534,9 +1549,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     weakMasculine: false,
     notes: {
       pluralNote: "Adding -(e)n is very common with feminine nouns.",
-      miscNote: `Expressions/idioms: "24 Stunden am Tag, sieben Tage die Woche" - 24/7\n
-      "Unter der Woche" (lit. Under the week) - During the work week\n
-      "Alle zwei Wochen" (lit. All two weeks) - Every other week / Every two weeks`,
+      miscNote: `Expressions/idioms: "24 Stunden am Tag, sieben Tage die Woche" - 24/7; "Unter der Woche" - During the work week; "Alle zwei Wochen" - Every other week / Every two weeks`,
       compoundWords: `Flitterwochen (in plural, honeymoon), `,
     },
     sentences: [
@@ -1560,8 +1573,8 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     weakMasculine: false,
     notes: {
       pluralNote: "Adding -(e)n is very common with feminine nouns.",
-      miscNote: `Expressions/idioms: "Arbeit allein macht nicht glücklich" (lit. Work alone does not make happy) - All work and no play makes Jack a dull boy\n
-      "Erst die Arbeit, dann das Vergnügen" (lit. First the work, then the pleasure) - Business before pleasure`,
+      miscNote: `Expressions/idioms: "Arbeit allein macht nicht glücklich" - All work and no play makes Jack a dull boy; 
+      "Erst die Arbeit, dann das Vergnügen" - Business before pleasure`,
       compoundWords: `Hausarbeit (housework), Gruppenarbeit (group work)`,
     },
     sentences: [
@@ -1576,7 +1589,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "acc",
       },
     ],
-    themes: ["misc"],
+    themes: ["work"],
     completed: true,
   },
   {
@@ -1600,10 +1613,10 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
       {
         de: "Sie hat sich an der Schulter verletzt.",
         en: "She injured her shoulder.",
-        case: "",
+        case: "dat",
       },
     ],
-    themes: ["misc"],
+    themes: ["body"],
     completed: true,
   },
   {
@@ -1642,6 +1655,8 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     hasNoPlural: true,
     weakMasculine: false,
     notes: {
+      miscNote: `"Mancher hat mehr Glück als Verstand" - Fortune favors fools; 
+      "bei klarem Verstand sein" - To keep/have one's wits about`,
       pluralNote: "Verstand and Sinn, both being for 'mind' have no plural",
       compoundWords:
         "Kunstverstand (art appreciation), Menschenverstand (common sense), Unverstand (lack of judgement).",
@@ -1650,7 +1665,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
       {
         de: "Hast du den Verstand verloren?",
         en: "Have you lost your mind?",
-        case: "",
+        case: "acc",
       },
       {
         de: "Takt ist der Verstand des Herzens.",
@@ -1658,7 +1673,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "nom",
       },
     ],
-    themes: ["misc"],
+    themes: ["body"],
     completed: true,
   },
   {
@@ -1680,12 +1695,12 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "nom",
       },
       {
-        de: "Katja hat ihm die drei Bücher gegeben.",
-        en: "Katja gave him the three books.",
+        de: "Katja hat drei Bücher geschrieben.",
+        en: "Katja wrote three books.",
         case: "acc",
       },
     ],
-    themes: ["misc"],
+    themes: ["education", "art"],
     completed: true,
   },
   {
@@ -1700,9 +1715,9 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     sentences: [
       { de: "Ist das Blut?", en: "Is that blood?", case: "nom" },
       {
-        de: "Das Lügen liegt ihm im (in dem) Blut.",
-        en: "Lying is second nature to him.",
-        case: "dat",
+        de: "Mary spendet Blut.",
+        en: "Mary donates blood",
+        case: "acc",
       },
     ],
     themes: ["body", "hospital", "doctor"],
@@ -1728,8 +1743,8 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "acc",
       },
       {
-        de: "Herr Dietz ist ein sehr böser Mann.",
-        en: "Mr. Dietz is a very bad man.",
+        de: "Sprechen die Herren Italienisch?",
+        en: "Do the gentlemen speak Italian",
         case: "nom",
       },
     ],
@@ -1753,7 +1768,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
       },
       {
         de: "Wohnungen sind in New York sehr teuer.",
-        en: "Apartments in New Yors are very expensive.",
+        en: "Apartments in New York are very expensive.",
         case: "nom",
       },
     ],
@@ -1781,7 +1796,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "dat",
       },
     ],
-    themes: ["time"],
+    themes: ["time", "weather", "nature"],
     completed: true,
   },
   {
@@ -1793,9 +1808,12 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     hasNoPlural: false,
     weakMasculine: false,
     notes: {
+      otherEngDefinitions: "clothing, attire, outfit",
+      compoundWords: `Winterkleidung (winter clothes), Babykleidung (baby clothes), Trauerkleidung (mourning)`,
       genderNote: "Words ending in -ung are generally feminine.",
-      pluralNote:
-        'Kleidung is generally uncountable (likes clothes). "Kleidungen" exists but people generally use "Kleidungsstücke" (items of clothing) or "Kleider" (dresses/clothes).',
+      miscNote: `Be careful not to confuse "Kleider" with "Kleidung". "Kleider" is plural for "Kleid" (dress), but in old fairy tails and novels, you might hear it used for clothing (z.B. "Kleider machen Leute" or "Des Kaisers neue Kleider").`,
+      pluralNote: `"Kleidung" is generally uncountable (likes clothes). 
+        "Kleidungen" exists but people generally use "Kleidungsstücke" (items of clothing) or "Kleider" (dresses/clothes).`,
     },
     sentences: [
       {
@@ -1821,7 +1839,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     hasNoPlural: false,
     weakMasculine: false,
     notes: {
-      genderNote: "Words ending in-ik are often feminine.",
+      genderNote: "Words ending in -ik are often feminine.",
       pluralNote: "Musik is rarely pluralized.",
     },
     sentences: [
@@ -1831,8 +1849,8 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "acc",
       },
       {
-        de: "Die Musik hier gefällt mir.",
-        en: "I like the music here.",
+        de: "Musik ist die Sprache des Herzens.",
+        en: "Music is the language of the heart.",
         case: "nom",
       },
     ],
@@ -1854,7 +1872,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     sentences: [
       {
         de: "Beate ist im Krankenhaus.",
-        en: "Beate is in (the) hospital",
+        en: "Beate is in the hospital.",
         case: "dat",
       },
       {
@@ -1863,7 +1881,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "acc",
       },
     ],
-    themes: ["misc"],
+    themes: ["buildings", "hospital"],
     completed: true,
   },
 
@@ -1876,10 +1894,11 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     hasNoPlural: false,
     weakMasculine: false,
     notes: {
+      otherEngDefinitions: "forefront",
       compoundWords:
         "Schneefront (snow front), Wetterfront (weather front), Polarfront (polar front)",
-      miscNote: `Idiom: "an vordester Front stehen (lit. to stand on the first front) be in the frontline / forefront, \n
-      "die Fronten klären" (lit. clear the fronts) - draw the battle lines / clear the air`,
+      miscNote: `Idiom: "an vordester Front stehen" - be in the frontline / forefront;
+      "die Fronten klären" - draw the battle lines / clear the air`,
     },
     sentences: [
       {
@@ -1893,7 +1912,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "acc",
       },
     ],
-    themes: ["misc", "weather", "military"],
+    themes: ["military"],
     completed: true,
   },
 
@@ -1921,7 +1940,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "gen",
       },
     ],
-    themes: ["time", "weather"],
+    themes: ["time", "weather", "nature"],
     completed: true,
   },
   {
@@ -1941,7 +1960,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "nom",
       },
     ],
-    themes: ["misc"],
+    themes: ["transportation", "vehicles"],
     completed: true,
   },
 
@@ -1969,7 +1988,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "dat",
       },
     ],
-    themes: ["misc"],
+    themes: ["art", "social"],
     completed: true,
   },
   {
@@ -1981,14 +2000,15 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     hasNoPlural: false,
     weakMasculine: false,
     notes: {
+      otherEngDefinitions: "spirit",
       miscNote:
         "Zeitgeist (spirit of the age), Poltergeist (noisy mischievous ghost), Mannschaftsgeist (team spirit), Sportgeist (sportsmanship).",
     },
     sentences: [
       {
-        de: "Die Schreibfeder ist die Zunge des Geistes",
-        en: "The pen is the tongue of the spirit.",
-        case: "gen",
+        de: "Da im Spiegel ist ein Geist.",
+        en: "There's a ghost in the mirror.",
+        case: "nom",
       },
       {
         de: "Glaubst due an Geister?",
@@ -1996,7 +2016,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "acc",
       },
     ],
-    themes: ["misc"],
+    themes: ["fantasy", "religion"],
     completed: true,
   },
   {
@@ -2008,6 +2028,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     hasNoPlural: false,
     weakMasculine: false,
     notes: {
+      otherEngDefinitions: "glimpse, look, gaze, stare",
       compoundWords:
         "Augenblick (moment), Überblick (overview), Ausblick (outlook/view), Tunnelblick (tunnel vision).",
     },
@@ -2018,12 +2039,12 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "acc",
       },
       {
-        de: "Alle Blicke waren auf sie gerichtet.",
-        en: "All eyes were on her.",
-        case: "nom",
+        de: "Wir tauschten Blicke miteinander.",
+        en: "We exchanged glances with each other",
+        case: "acc",
       },
     ],
-    themes: ["misc"],
+    themes: ["body", "social"],
     completed: true,
   },
   {
@@ -2050,7 +2071,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "dat",
       },
     ],
-    themes: ["misc"],
+    themes: ["social"],
     completed: true,
   },
   {
@@ -2066,7 +2087,11 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
       singular: "Nachbarin",
       plural: "Nachbarinnen",
     },
-    notes: { weakMascHint: "Exceptions: add '-n' and not '-en'" },
+    notes: {
+      weakMascHint: "Exceptions: add '-n' and not '-en'",
+      miscNote: `Expressions/idioms: "Die Kirschen in Nachbars Garten schmecken immer ein bisschen süßer." - The grass is always greener on the other side of the fence.\n
+       Note: Use "direkt" to mean "nextdoor": direkter Nachbar.`,
+    },
     sentences: [
       {
         de: "Thomas ist mein directer Nachbar.",
@@ -2181,7 +2206,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "gen",
       },
     ],
-    themes: ["misc"],
+    themes: ["religion", "personal"],
     completed: true,
   },
   {
@@ -2208,7 +2233,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "dat",
       },
     ],
-    themes: ["zoo", "animals"],
+    themes: ["zoo", "animals", "nature"],
     completed: true,
   },
 
@@ -2226,13 +2251,13 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     },
     sentences: [
       {
-        de: "Die Welt ist voller Narren.",
-        en: "The world is full of fools.",
-        case: "dat",
+        de: "Alte Narren sind die närrischsten.",
+        en: "There's no fool like an old fool (lit. Old fools are the most foolish.)",
+        case: "nom",
       },
       {
         de: "Nur ein Narr macht keine Experimente.",
-        en: "Only a fool does't experiment.",
+        en: "Only a fool doesn't experiment.",
         case: "nom",
       },
     ],
@@ -2268,14 +2293,14 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
   },
   {
     id: 724,
-    eng: "faith",
+    eng: "belief",
     article: "der",
     noun: "Glaube",
     plural: "no plural",
     hasNoPlural: true,
     weakMasculine: true,
     notes: {
-      otherEngDefinitions: "belief, credence, religion, credence",
+      otherEngDefinitions: "faith, credence, religion, credence",
       weakMascHint:
         "Exceptions: Nouns ending in '-e' but take '-ens' in the genitive singular",
     },
@@ -2303,7 +2328,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     hasNoPlural: false,
     weakMasculine: true,
     notes: {
-      miscNote: "Careful: dragon - der Drache BUT kite - der Drachen",
+      miscNote: "Note: dragon - der Drache, BUT kite - der Drachen",
       weakMascHint: "Nouns ending in '-e' (people, animals)",
     },
     sentences: [
@@ -2371,7 +2396,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "nom",
       },
     ],
-    themes: ["people", "profession"],
+    themes: ["people", "profession", "fantasy"],
     completed: true,
   },
   {
@@ -2478,7 +2503,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     sentences: [
       {
         de: "Das Feuerwerk war wie jedes Jahr am Hafen.",
-        en: "The fireworks were like every year at the harbor.",
+        en: "The fireworks were like every year at the dock.",
         case: "dat",
       },
       {
@@ -2519,6 +2544,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     themes: ["people", "travel"],
     completed: true,
   },
+  // katy you are here
   {
     id: 1100,
     eng: "saint",
@@ -2728,18 +2754,19 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "acc",
       },
     ],
-    themes: ["misc"],
+    themes: ["office", "work"],
     completed: true,
   },
   {
     id: 1504,
-    eng: "pavement, sidewalk, footway, walkway",
+    eng: "sidewalk",
     article: "der",
     noun: "Gehweg",
     plural: "Gehwege",
     hasNoPlural: false,
     weakMasculine: false,
     notes: {
+      otherEngDefinitions: "pavement, footpath, walkway",
       genderNote:
         '"Weg" is masculine, so all words ending in -weg are masculine.',
     },
@@ -2755,7 +2782,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "dat",
       },
     ],
-    themes: ["misc"],
+    themes: ["city", "country"],
     completed: true,
   },
   {
@@ -3020,7 +3047,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "nom",
       },
     ],
-    themes: ["misc"],
+    themes: ["food"],
     completed: true,
   },
   {
@@ -3037,7 +3064,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
       plural: "Nachbarn",
     },
     notes: {
-      miscNote: "Use 'direkt' to mean 'nextdoor': direkte Nachbarin.",
+      miscNote: `Use "direkt" to mean "nextdoor": direkte Nachbarin.`,
     },
     sentences: [
       {
@@ -3127,7 +3154,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
         case: "acc",
       },
     ],
-    themes: ["misc", "travel"],
+    themes: ["travel"],
     completed: true,
   },
 

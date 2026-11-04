@@ -43,7 +43,12 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
 
   useEffect(() => {
     if (answerState === "incorrect" || answerState === "correct") {
-      const feedbackMsg = `${targetArticle} ${targetWord}, die ${targetPlural}`;
+      let feedbackMsg = `${hasNoSingular ? "" : `${targetArticle} ${targetWord}`} ${hasNoPlural ? "" : ` die ${targetPlural}`}`;
+      if (cardsToTest[0].genderPair) {
+        feedbackMsg =
+          feedbackMsg +
+          `\nOR ${cardsToTest[0].genderPair.article} ${cardsToTest[0].genderPair.singular} ${cardsToTest[0].genderPair.plural}`;
+      }
       setMessage(feedbackMsg);
       setTimeout(() => {
         if (answerState === "correct") {
@@ -71,13 +76,15 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
     targetPlural,
     targetArticle,
     targetWord,
+    hasNoSingular,
+    hasNoPlural,
   ]);
 
   const evalAnswerArticle = (
     userInputArticle: string,
     targetArticle: ArticleType,
   ): boolean => {
-    setMessage(""); //
+    setMessage("");
     const userAnswer = userInputArticle.trim().toLowerCase();
     if (userAnswer === targetArticle) {
       return true;
@@ -95,7 +102,7 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
 
     const initial = userInputNoun.trim().charAt(0);
     if (initial !== initial.toUpperCase()) {
-      setMessage("Remember: German nouns begin with an uppercase letter.");
+      setMessage("Remember: German nouns are capitalized.");
     }
     // to lower case for both to account for sloppy NOuns or crazy sHift keys
     if (userAnswer === targetWord.toLowerCase()) {
@@ -177,7 +184,7 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
       }
     }
 
-    // if user enters one of hte other defs, we don't have plural for that. not a true database. Just check for noun and article
+    // if user enters one of the other defs, we don't have plural for that. not a true database. Just check for noun and article
     // give them a note, remove from deck.
     if (otherGerDefs) {
       const otherNoun = otherGerDefs
@@ -199,7 +206,9 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
     const nounRight = hasNoSingular
       ? true
       : evalAnswerGerNoun(userInputNoun, targetWord, otherGerDefs);
-    const articleRight = evalAnswerArticle(userInputArticle, targetArticle);
+    const articleRight = hasNoSingular
+      ? true
+      : evalAnswerArticle(userInputArticle, targetArticle);
     // handle plurale tantum aka only plural like pants scissors people
     const pluralRight = hasNoPlural
       ? true
@@ -252,66 +261,73 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
               >
                 {message}
               </p>
-              <div>
-                <input
-                  type="text"
-                  autoFocus={testState === "active"}
-                  id="article"
-                  list="articles"
-                  value={userInputArticle}
-                  placeholder="der/die/das"
-                  onChange={handleArticleChange}
-                  className={classes.articleAnswer}
-                />
-                <datalist id="articles">
-                  <option>der</option>
-                  <option>die</option>
-                  <option>das</option>
-                </datalist>
-              </div>
+
               {hasNoSingular ? (
                 <p>{`die ${cardsToTest[0]?.plural} is plurale tantum, (ie has no singular form)`}</p>
               ) : (
-                <input
-                  type="text"
-                  id="word"
-                  ref={nounInputRef}
-                  value={userInputNoun}
-                  placeholder="singular"
-                  onChange={(e) => setUserInputNoun(e.target.value)}
-                  className={classes.nounAnswer}
-                />
-              )}
-              <SpecialCharacterButtons inputRef={nounInputRef} />
-              <div className={classes.germanPlural}>
-                {hasNoPlural ? (
-                  <p>{`${cardsToTest[0]?.noun} is singulare tantum in German, (ie has no plural form). To get around, "-sorten" can be added to the end. eg Käsesorten.`}</p>
-                ) : (
-                  <div className={classes.pluralContainer}>
-                    <span>die</span>
+                <>
+                  <div>
                     <input
                       type="text"
-                      id="plural"
-                      value={userInputPlural}
-                      ref={pluralInputRef}
-                      className={classes.pluralAnswer}
-                      placeholder="plural"
-                      onChange={(e) => setUserInputPlural(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (
-                          e.key === "Enter" &&
-                          userInputArticle !== null &&
-                          userInputNoun !== "" &&
-                          userInputPlural !== ""
-                        ) {
-                          handleSubmit();
-                        }
-                      }}
+                      autoFocus={testState === "active"}
+                      id="article"
+                      list="articles"
+                      value={userInputArticle}
+                      placeholder="der/die/das"
+                      onChange={handleArticleChange}
+                      className={classes.articleAnswer}
                     />
+                    <datalist id="articles">
+                      <option>der</option>
+                      <option>die</option>
+                      <option>das</option>
+                    </datalist>
                   </div>
+                  <input
+                    type="text"
+                    id="word"
+                    ref={nounInputRef}
+                    value={userInputNoun}
+                    placeholder="singular"
+                    onChange={(e) => setUserInputNoun(e.target.value)}
+                    className={classes.nounAnswer}
+                  />
+                  <SpecialCharacterButtons inputRef={nounInputRef} />
+                </>
+              )}
+
+              <div className={classes.germanPlural}>
+                {hasNoPlural ? (
+                  <p>{`${cardsToTest[0]?.noun} is singulare tantum in German, (ie has no plural form).`}</p>
+                ) : (
+                  <>
+                    <div className={classes.pluralContainer}>
+                      <span>die</span>
+                      <input
+                        type="text"
+                        id="plural"
+                        value={userInputPlural}
+                        ref={pluralInputRef}
+                        className={classes.pluralAnswer}
+                        placeholder="plural"
+                        onChange={(e) => setUserInputPlural(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (
+                            e.key === "Enter" &&
+                            userInputArticle !== null &&
+                            userInputNoun !== "" &&
+                            userInputPlural !== ""
+                          ) {
+                            handleSubmit();
+                          }
+                        }}
+                      />
+                    </div>
+                    <SpecialCharacterButtons inputRef={pluralInputRef} />
+                  </>
                 )}
               </div>
-              <SpecialCharacterButtons inputRef={pluralInputRef} />
+
               <div className={classes.btnContainer}>
                 <button
                   onClick={handleSubmit}

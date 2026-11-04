@@ -140,7 +140,9 @@ const MiniGameGerToEng = ({
           <div className={classes.wordsContainer}>
             <div className={classes.originWord}>
               <h3>
-                {cardsToTest[0].article} {cardsToTest[0].noun}
+                {cardsToTest[0].hasNoSingular
+                  ? cardsToTest[0].plural
+                  : cardsToTest[0].noun}
               </h3>
             </div>
 
@@ -153,7 +155,6 @@ const MiniGameGerToEng = ({
                     : message}
               </p>
               <div>
-                <span>the </span>
                 <input
                   autoFocus={testState === "active"}
                   type="text"

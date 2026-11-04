@@ -66,6 +66,11 @@ const ArticleGame = ({ words, onSessionComplete }: GameProps) => {
           <h3>Given a German noun, pick the correct article. </h3>
           <p>If you guess incorrectly, the card is returned to the deck. </p>
           <p>Test is complete when all articles have been picked correctly.</p>
+          <p>
+            <span className={`bold highlight`}>Note:</span> If the noun is
+            plurale tantum (has no singular), pick the equivalent of the
+            nominative plural.
+          </p>
           <p>When you're ready, click "Go!".</p>
           <button
             className={classes.startBtn}
@@ -88,7 +93,11 @@ const ArticleGame = ({ words, onSessionComplete }: GameProps) => {
           <section className={classes.articleGame}>
             <div className={classes.gameCard}>
               <div className={classes.gameWord}>
-                <h3>{cardsToTest[0]?.noun} </h3>
+                <h3>
+                  {cardsToTest[0]?.hasNoSingular
+                    ? cardsToTest[0]?.plural
+                    : cardsToTest[0]?.noun}
+                </h3>
               </div>
               <div className={classes.gameArticle}>
                 <button

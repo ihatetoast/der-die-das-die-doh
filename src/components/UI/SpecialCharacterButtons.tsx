@@ -49,6 +49,8 @@ const SpecialCharacterButtons = ({
       {SPECIAL_CHARACTERS.map((char) => (
         <button
           key={char.code}
+          tabIndex={-1}
+          aria-label={`insert ${char.char}`}
           onClick={() => insertChar(char.char)}
           className={classes.umlautBtn}
         >
@@ -60,4 +62,3 @@ const SpecialCharacterButtons = ({
 };
 
 export default SpecialCharacterButtons;
-// <span className={classes.code}>({char.code})</span>
