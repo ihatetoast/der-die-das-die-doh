@@ -18,10 +18,13 @@ const MAX_ROUNDS = 3;
 
 const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
   const [cardsToTest, setCardsToTest] = useState<VocabEntry[]>([]);
+  const [cardsToReview, setCardsToReview] = useState<VocabEntry[]>([]);
   const [answerState, setAnswerState] = useState<AnswerState>("waiting");
   const [testState, setTestState] = useState<GameState>("waiting");
   const [userChoice, setUserChoice] = useState<WeakMascAnswer | "">("");
   const [consecutiveSkips, setConsecutiveSkips] = useState(0); // so if they die during the game, ...
+  const [isReviewRound, setIsReviewRound] = useState(false);
+
   useEffect(() => {
     if (words.length > 0) setCardsToTest([...words]);
   }, [words]);
@@ -33,10 +36,18 @@ const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
   }, [testState, onSessionComplete]);
 
   useEffect(() => {
-    if (cardsToTest.length === 0 && testState === "active") {
+    if (
+      cardsToTest.length === 0 &&
+      !isReviewRound &&
+      cardsToReview.length > 0
+    ) {
+      setCardsToTest(cardsToReview);
+      setCardsToReview([]);
+      setIsReviewRound(true);
+    } else if (cardsToTest.length === 0 && isReviewRound) {
       setTestState("over");
     }
-  }, [cardsToTest, testState, onSessionComplete]);
+  }, [cardsToTest, cardsToReview, isReviewRound]);
 
   const handleSkipped = () => {
     setConsecutiveSkips((prev) => prev + 1); // reset to 0 when answered right or wrong
@@ -47,7 +58,8 @@ const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
     }
 
     setAnswerState("skipped");
-    setCardsToTest((prev) => [...prev.slice(1), prev[0]]);
+    // send to cards to review deck
+    setCardsToReview((prev) => [...prev, cardsToTest[0]]);
 
     // delay for user to see it was skipped
     setTimeout(() => {
@@ -58,9 +70,13 @@ const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
   const handleUserAnswerSelect = (answer: WeakMascAnswer) => {
     setConsecutiveSkips(0);
     setUserChoice(answer);
+    const currentCard = cardsToReview[0];
     let isCorrect;
+    // TODO: FIX!!
     if (cardsToTest[0].article === "der") {
-      isCorrect = answer === "yes" && cardsToTest[0].weakMasculine;
+      isCorrect =
+        (answer === "yes" && cardsToTest[0].weakMasculine) ||
+        (answer === "no" && !cardsToTest[0].weakMasculine);
     } else {
       isCorrect = answer === "not-masc";
     }
@@ -69,8 +85,12 @@ const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
     setTimeout(() => {
       if (isCorrect) {
         setCardsToTest((prev) => prev.slice(1));
+      } else if (!isReviewRound) {
+        setCardsToReview((prev) => [...prev, currentCard]);
+        setCardsToTest((prev) => prev.slice(1));
       } else {
-        setCardsToTest((prev) => [...prev.slice(1), prev[0]]);
+        // send to cards to review deck
+        setCardsToReview((prev) => prev.slice(1));
       }
       setAnswerState("waiting");
     }, TIME_TO_NEXT_QUESTION);
@@ -85,16 +105,16 @@ const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
             masculine, or not masculine at all (feminine or neuter).
           </h3>
           <p>
-            Don't be wishy-washy namby-pamby, Bambi. You have only{" "}
+            Don't be wishy-washy namby-pamby, Bambi. You have{" "}
             {TIME_TO_GUESS / 1000} seconds.
           </p>
           <p>
-            Jung → Schwach (zB Ich sehe den Jung
+            Jung → Schwach (z.B. Ich sehe den Jung
             <span className="highlight">en</span>.)
           </p>
-          <p>Hund → Normal (zB Ich sehe den Hund.)</p>
-          <p>Buch → Nicht mask. (zB Ich lese das Buch.)</p>
-          <p>Natur → Nicht mask. (zB Ich liebe die Natur.)</p>
+          <p>Hund → Normal (z.B. Ich sehe den Hund.)</p>
+          <p>Buch → Nicht mask. (z.B. Ich lese das Buch.)</p>
+          <p>Natur → Nicht mask. (z.B. Ich liebe die Natur.)</p>
           <p>When you're ready, click "Go!".</p>
           <button
             className={classes.startBtn}

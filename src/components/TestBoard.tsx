@@ -130,7 +130,7 @@ const TestBoard = ({
 
           <TestCard
             title="Spot the Weakling: Speed Round"
-            desc="Decide quickly if it's a weak masculine (n-declension) noun"
+            desc="Decide quickly if it's a weak masculine noun"
             deckSizeOptions={[5, 10]}
             testType="weak-masc"
             handleTestStart={handleTestButtonClick}

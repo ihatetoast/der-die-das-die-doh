@@ -6,7 +6,7 @@ import classes from "./PluralGame.module.css";
 import SpecialCharacterButtons from "../UI/SpecialCharacterButtons.tsx";
 import GameOver from "../UI/GameOver.tsx";
 
-const PluralGame = ({ words, handleSetMode, onSessionComplete }: GameProps) => {
+const PluralGame = ({ words, onSessionComplete }: GameProps) => {
   const {
     cardsToTest,
     setCardsToTest,
@@ -71,7 +71,9 @@ const PluralGame = ({ words, handleSetMode, onSessionComplete }: GameProps) => {
     // don't count as wrong, but if user doesn't cap first letter, put a note in hint box reminding them.
     const initial = userInputPlural.trim().charAt(0);
     if (initial !== initial.toUpperCase()) {
-      setMessage("Remember: German nouns begin with an uppercase letter.");
+      setMessage(
+        `Remember: ${cardsToTest[0].plural}, not ${userInputPlural.trim()}`,
+      );
     }
     if (userAnswer === correctAnswer) return true;
     return false;
@@ -82,14 +84,10 @@ const PluralGame = ({ words, handleSetMode, onSessionComplete }: GameProps) => {
       <h2>German Plural Mini Test</h2>
       {testState === "waiting" && (
         <div className={classes.instructions}>
-          <h3>
-            You'll get an English word with the German translation in singular.
-            You need to provide the correct plural.
-          </h3>
+          <h3>Provide the correct plural for the noun given.</h3>
           <p>
-            <span className="highlight">Note:</span>Please use the correct
-            umlaut vowel and not the non-umlaut equivalent (i.e. Use ü or ä and
-            not ue or ae).
+            <span className="highlight">Note:</span> Use ü or ä and not ue or
+            ae.
           </p>
           <div>
             <h3>Quick refresher</h3>
