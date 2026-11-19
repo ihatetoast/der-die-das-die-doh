@@ -13,7 +13,7 @@ import Timer from "../Timer";
 import GameOver from "../UI/GameOver.tsx";
 
 const TIME_TO_GUESS = 5000;
-const TIME_TO_NEXT_QUESTION = 2000;
+const TIME_TO_NEXT_QUESTION = 2000; // could collide w/ timeout of 500 but v rare. leave for now.
 const MAX_ROUNDS = 3;
 
 const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
@@ -24,9 +24,17 @@ const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
   const [userChoice, setUserChoice] = useState<WeakMascAnswer | "">("");
   const [consecutiveSkips, setConsecutiveSkips] = useState(0); // so if they die during the game, ...
   const [isReviewRound, setIsReviewRound] = useState(false);
+  // for the key in the timer:
+  const [presentation, setPresentation] = useState(0);
+  const [startingCount, setStartingCount] = useState(0);
+
+  const [revealLabel, setRevealLabel] = useState<string | null>(null);
 
   useEffect(() => {
-    if (words.length > 0) setCardsToTest([...words]);
+    if (words.length > 0) {
+      setCardsToTest([...words]);
+      setStartingCount(words.length);
+    }
   }, [words]);
 
   useEffect(() => {
@@ -52,15 +60,18 @@ const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
   const handleSkipped = () => {
     setConsecutiveSkips((prev) => prev + 1); // reset to 0 when answered right or wrong
 
-    if (consecutiveSkips + 1 >= MAX_ROUNDS * cardsToTest.length) {
+    if (consecutiveSkips + 1 >= MAX_ROUNDS * startingCount) {
       setTestState("over");
       return;
     }
 
     setAnswerState("skipped");
     // send to cards to review deck
-    setCardsToReview((prev) => [...prev, cardsToTest[0]]);
-
+    if (!isReviewRound) {
+      setCardsToReview((prev) => [...prev, cardsToTest[0]]);
+    }
+    setCardsToTest((prev) => prev.slice(1));
+    setPresentation((prev) => prev + 1);
     // delay for user to see it was skipped
     setTimeout(() => {
       setAnswerState("waiting");
@@ -70,18 +81,32 @@ const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
   const handleUserAnswerSelect = (answer: WeakMascAnswer) => {
     setConsecutiveSkips(0);
     setUserChoice(answer);
-    const currentCard = cardsToReview[0];
-    let isCorrect;
-    // TODO: FIX!!
-    if (cardsToTest[0].article === "der") {
-      isCorrect =
-        (answer === "yes" && cardsToTest[0].weakMasculine) ||
-        (answer === "no" && !cardsToTest[0].weakMasculine);
-    } else {
+    const currentCard = cardsToTest[0];
+
+    let isCorrect = false;
+
+    if (currentCard.article === "die" || currentCard.article === "das") {
       isCorrect = answer === "not-masc";
+    } else {
+      const isWeak = currentCard.weakMasculine;
+      isCorrect = (answer === "yes" && isWeak) || (answer === "no" && !isWeak);
     }
 
     setAnswerState(isCorrect ? "correct" : "incorrect");
+    // reveal the ans
+    if (!isCorrect && isReviewRound) {
+      const isNotMasc =
+        currentCard.article === "die" || currentCard.article === "das";
+      setRevealLabel(
+        isNotMasc
+          ? "not masculine"
+          : currentCard.weakMasculine
+            ? "weak"
+            : "normal (i.e. strong)",
+      );
+    } else {
+      setRevealLabel(null);
+    }
     setTimeout(() => {
       if (isCorrect) {
         setCardsToTest((prev) => prev.slice(1));
@@ -90,11 +115,14 @@ const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
         setCardsToTest((prev) => prev.slice(1));
       } else {
         // send to cards to review deck
-        setCardsToReview((prev) => prev.slice(1));
+        setCardsToTest((prev) => prev.slice(1));
       }
       setAnswerState("waiting");
+      setPresentation((prev) => prev + 1);
+      setRevealLabel(null);
     }, TIME_TO_NEXT_QUESTION);
   };
+
   return (
     <>
       <h2>Spot the weakling!</h2>
@@ -128,7 +156,7 @@ const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
       {testState === "active" && (
         <>
           <Timer
-            key={cardsToTest[0]?.id || null}
+            key={presentation}
             duration={TIME_TO_GUESS}
             answerState={answerState}
             onTimesUp={handleSkipped}
@@ -136,7 +164,10 @@ const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
           <section className={classes.weakMascGame}>
             <div className={classes.gameCard}>
               <div className={classes.gameWord}>
-                <h3>{cardsToTest[0]?.noun} </h3>
+                <h3>
+                  {cardsToTest[0]?.noun}
+                  {revealLabel && `: ${revealLabel}`}{" "}
+                </h3>
               </div>
               <div className={classes.gameWeakMasc}>
                 <button
