@@ -90,7 +90,7 @@ const TestBoard = ({
         <section className={classes.testGrid}>
           <TestCard
             title="Article Speed Round"
-            desc="Pick the correct article (substantive) before the time is up."
+            desc="Pick the correct article before the time is up."
             deckSizeOptions={[5, 10, 20]}
             testType="article"
             handleTestStart={handleTestButtonClick}

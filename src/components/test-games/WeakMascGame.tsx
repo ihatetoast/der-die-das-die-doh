@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 import {
   WeakMascAnswer,
@@ -14,7 +14,13 @@ import GameOver from "../UI/GameOver.tsx";
 
 const TIME_TO_GUESS = 5000;
 const TIME_TO_NEXT_QUESTION = 2000; // could collide w/ timeout of 500 but v rare. leave for now.
-const MAX_ROUNDS = 3;
+const SKIP_BUDGET_PER_CARD = 1;
+
+const getRevealLabel = (card: VocabEntry) => {
+  const isNotMasc = card.article === "die" || card.article === "das";
+  if (isNotMasc) return "not masculine";
+  return card.weakMasculine ? "weak" : "normal (i.e. strong)";
+};
 
 const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
   const [cardsToTest, setCardsToTest] = useState<VocabEntry[]>([]);
@@ -22,14 +28,18 @@ const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
   const [answerState, setAnswerState] = useState<AnswerState>("waiting");
   const [testState, setTestState] = useState<GameState>("waiting");
   const [userChoice, setUserChoice] = useState<WeakMascAnswer | "">("");
-  const [consecutiveSkips, setConsecutiveSkips] = useState(0); // so if they die during the game, ...
   const [isReviewRound, setIsReviewRound] = useState(false);
+  // so if user quits responging (dies, walk away, passed out from all this grammar, etc.)
+  // it ends the game after too many consec timeouts.
+  // any answer resets
+  const [consecutiveSkips, setConsecutiveSkips] = useState(0);
+
   // for the key in the timer:
   const [presentation, setPresentation] = useState(0);
   const [startingCount, setStartingCount] = useState(0);
 
   const [revealLabel, setRevealLabel] = useState<string | null>(null);
-
+  console.log(words);
   useEffect(() => {
     if (words.length > 0) {
       setCardsToTest([...words]);
@@ -57,26 +67,34 @@ const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
     }
   }, [cardsToTest, cardsToReview, isReviewRound]);
 
-  const handleSkipped = () => {
-    setConsecutiveSkips((prev) => prev + 1); // reset to 0 when answered right or wrong
-
-    if (consecutiveSkips + 1 >= MAX_ROUNDS * startingCount) {
-      setTestState("over");
-      return;
-    }
+  const handleSkipped = useCallback(() => {
+    const newSkipCount = consecutiveSkips + 1;
+    setConsecutiveSkips(newSkipCount); // reset to 0 when answered right or wrong
+    const currentCard = cardsToTest[0];
+    const isOutOfBudget = newSkipCount >= SKIP_BUDGET_PER_CARD * startingCount;
 
     setAnswerState("skipped");
-    // send to cards to review deck
-    if (!isReviewRound) {
-      setCardsToReview((prev) => [...prev, cardsToTest[0]]);
+    setRevealLabel("Time's up!");
+    if (isReviewRound || isOutOfBudget) {
+      setRevealLabel(getRevealLabel(currentCard));
     }
-    setCardsToTest((prev) => prev.slice(1));
-    setPresentation((prev) => prev + 1);
+
     // delay for user to see it was skipped
     setTimeout(() => {
+      if (isOutOfBudget) {
+        setTestState("over");
+        return;
+      }
+      // send to cards to review deck
+      if (!isReviewRound) {
+        setCardsToReview((prev) => [...prev, currentCard]);
+      }
+      setCardsToTest((prev) => prev.slice(1));
       setAnswerState("waiting");
-    }, 500);
-  };
+      setPresentation((prev) => prev + 1);
+      setRevealLabel(null);
+    }, TIME_TO_NEXT_QUESTION);
+  }, [cardsToTest, consecutiveSkips, startingCount, isReviewRound]);
 
   const handleUserAnswerSelect = (answer: WeakMascAnswer) => {
     setConsecutiveSkips(0);
@@ -95,18 +113,11 @@ const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
     setAnswerState(isCorrect ? "correct" : "incorrect");
     // reveal the ans
     if (!isCorrect && isReviewRound) {
-      const isNotMasc =
-        currentCard.article === "die" || currentCard.article === "das";
-      setRevealLabel(
-        isNotMasc
-          ? "not masculine"
-          : currentCard.weakMasculine
-            ? "weak"
-            : "normal (i.e. strong)",
-      );
+      setRevealLabel(getRevealLabel(currentCard));
     } else {
       setRevealLabel(null);
     }
+
     setTimeout(() => {
       if (isCorrect) {
         setCardsToTest((prev) => prev.slice(1));

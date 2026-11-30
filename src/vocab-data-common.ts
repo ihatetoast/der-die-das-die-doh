@@ -5,12 +5,7 @@ import { VOCAB_NATIONALITIES_N_S } from "./data/vocab-data-nationalities-n-s.ts"
 import { VOCAB_NATIONALITIES_T_Z } from "./data/vocab-data-nationalities-t-z.ts";
 import { VOCAB_PROFESSIONS } from "./data/vocab-data-professions.ts";
 import { VOCAB_SCIENTISTS } from "./data/vocab-data-scientists.ts";
-export const VOCABULARY_COMMON = [
-  ...VOCAB_COMPLETED_1,
-
-  ...VOCAB_PROFESSIONS,
-  ...VOCAB_SCIENTISTS,
-];
+export const VOCABULARY_COMMON = [...VOCAB_COMPLETED_1];
 
 export const DEMONYMS = [
   VOCAB_NATIONALITIES_A_F,

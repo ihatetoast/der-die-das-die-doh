@@ -17,7 +17,7 @@ const Timer = ({ duration, answerState, onTimesUp }: TimerProps) => {
     return () => {
       clearTimeout(timer);
     };
-  }, [duration, onTimesUp]);
+  }, [duration, onTimesUp, answerState]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -27,7 +27,7 @@ const Timer = ({ duration, answerState, onTimesUp }: TimerProps) => {
     return () => {
       clearInterval(interval);
     };
-  }, []);
+  }, [answerState]);
 
   const questionEvaluated =
     answerState === "correct" || answerState === "incorrect";

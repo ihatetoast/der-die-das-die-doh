@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 
-// import { VOCABULARY_COMMON } from "./vocab-data-common.ts";
+import { VOCABULARY_COMMON } from "./vocab-data-common.ts";
 import { ModeProp, VocabEntry, DeckSize, TestType } from "./types";
 import { shuffle } from "./helpers.tsx";
 
@@ -122,12 +122,14 @@ function App() {
   }
 
   function shuffleDeck() {
-    const completedNouns = TEST_VOCAB.filter((noun) => noun.completed === true);
+    const completedNouns = VOCABULARY_COMMON.filter(
+      (noun) => noun.completed === true,
+    );
     const shuffled = shuffle(completedNouns);
     setAllShuffledDeck(shuffled);
     // setAllShuffledDeck(shuffled.slice(0, 2)); // to test if i lose all my words.
   }
-  console.log("active deck: ", activeDeck);
+
   return (
     <>
       <Header
