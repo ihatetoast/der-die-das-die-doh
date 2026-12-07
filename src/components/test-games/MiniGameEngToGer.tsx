@@ -190,9 +190,8 @@ const MiniGameEngToGer = ({ words, onSessionComplete }: GameProps) => {
             is over.
           </p>
           <p>
-            <span className="highlight">Note:</span> Please use the correct
-            umlaut vowel and not the non-umlaut equivalent (i.e. Use ü or ä and
-            not ue or ae).
+            <span className="highlight">Note:</span> Please use the umlaut and
+            not the umlaut replacement (ü and not ue).
           </p>
           <p>When you're ready, click "Go!".</p>
           <button

@@ -6,10 +6,10 @@ import SpecialCharacterButtons from "../UI/SpecialCharacterButtons.tsx";
 import GameOver from "../UI/GameOver.tsx";
 
 import classes from "./GermanFullGame.module.css";
-// import classes from "./Game.module.css";
 
 import { GameProps } from "../../types.ts";
-
+// smart alec check: 3.
+const SKIP_BUDGET_PER_CARD = 3;
 const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
   const {
     cardsToTest,
@@ -32,9 +32,15 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
   const hasNoPlural = cardsToTest[0]?.hasNoPlural;
   const hasNoSingular = cardsToTest[0]?.hasNoSingular;
 
+  const [roundCount, setRoundCount] = useState(0);
+  const [capReached, setCapReached] = useState(false);
+
+  const [startingCount, setStartingCount] = useState(0);
+  const roundCap = startingCount * SKIP_BUDGET_PER_CARD;
   // special chars
   const nounInputRef = useRef<HTMLInputElement>(null);
   const pluralInputRef = useRef<HTMLInputElement>(null);
+
   useEffect(() => {
     if (testState === "over") {
       onSessionComplete();
@@ -42,9 +48,28 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
   }, [testState, onSessionComplete]);
 
   useEffect(() => {
+    if (startingCount === 0 && cardsToTest.length > 0) {
+      setStartingCount(cardsToTest.length);
+    }
+  }, [cardsToTest, startingCount]);
+
+  // feedback effect
+  useEffect(() => {
+    // too many attempts; user needs to stop
+    if (
+      capReached &&
+      (answerState === "incorrect" || answerState === "skipped")
+    ) {
+      setMessage("Max attempts reached.");
+      const endTimer = setTimeout(() => {
+        setMessage("");
+        setTestState("over");
+      }, 3000);
+      return () => clearTimeout(endTimer);
+    }
+    let feedbackMsg = `${hasNoSingular ? "" : `${targetArticle} ${targetWord}`} ${hasNoPlural ? "" : ` die ${targetPlural}`}`;
     if (answerState === "incorrect" || answerState === "correct") {
-      let feedbackMsg = `${hasNoSingular ? "" : `${targetArticle} ${targetWord}`} ${hasNoPlural ? "" : ` die ${targetPlural}`}`;
-      if (cardsToTest[0].genderPair) {
+      if (cardsToTest[0]?.genderPair) {
         feedbackMsg =
           feedbackMsg +
           `\nOR ${cardsToTest[0].genderPair.article} ${cardsToTest[0].genderPair.singular} ${cardsToTest[0].genderPair.plural}`;
@@ -63,7 +88,15 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
         setAnswerState("waiting");
       }, 3000);
     } else if (answerState === "skipped") {
-      setMessage("");
+      setMessage("Refresher: " + feedbackMsg);
+      setTimeout(() => {
+        setCardsToTest((prev) => [...prev.slice(1), prev[0]]);
+        setMessage("");
+        setUserInputArticle("");
+        setUserInputNoun("");
+        setUserInputPlural("");
+        setAnswerState("waiting");
+      }, 3000);
     }
   }, [
     answerState,
@@ -78,6 +111,9 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
     targetWord,
     hasNoSingular,
     hasNoPlural,
+    cardsToTest,
+    capReached,
+    setTestState,
   ]);
 
   const evalAnswerArticle = (
@@ -128,9 +164,6 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
     userInputPlural: string,
     targetPlural: string,
   ): boolean => {
-    // if there is otherGerDefinitions and the user chose that, there's no plural to eval.
-    // double check that if they chose that for noun (not plural),
-    //  it's just counted as correct and we move on
     setMessage("");
     const correctAnswer = targetPlural.toLowerCase();
     const userAnswer = userInputPlural.trim().toLowerCase();
@@ -162,12 +195,20 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
   };
 
   const handleSubmit = () => {
+    console.log("cap check:", {
+      roundCount,
+    });
+    if (!cardsToTest[0]) return;
+    const attemptNumber = roundCount + 1;
+    setRoundCount(attemptNumber);
+    setCapReached(roundCap > 0 && attemptNumber >= roundCap);
+
     if (allEmpty) {
       setAnswerState("skipped");
       return;
     }
     const otherGerDefs = cardsToTest[0].notes.otherGerDefinitions;
-    // eval and ret early if they entered a genderPair. No "other defs", so no need for that
+
     if (cardsToTest[0].genderPair) {
       const articleRight =
         userInputArticle === cardsToTest[0].genderPair.article;
@@ -184,8 +225,6 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
       }
     }
 
-    // if user enters one of the other defs, we don't have plural for that. not a true database. Just check for noun and article
-    // give them a note, remove from deck.
     if (otherGerDefs) {
       const otherNoun = otherGerDefs
         .replace(/^(der|die|das)\s+/i, "")
@@ -229,12 +268,11 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
           </h3>
           <p>
             Test is over when all nouns were answered with the correct article,
-            translation, and plural and witout the use of hints.
+            translation, and plural and without the use of hints.
           </p>
           <p>
-            <span className="highlight">Note:</span> Please use the correct
-            umlaut vowel and not the non-umlaut equivalent (i.e. Use ü or ä and
-            not ue or ae).
+            <span className="highlight">Note:</span> Please use the umlaut and
+            not the umlaut replacement (ü and not ue).
           </p>
           <p>When you're ready, click "Go!".</p>
           <button
