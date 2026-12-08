@@ -53,7 +53,7 @@ const PracticeBoard = ({
   };
 
   return (
-    <div>
+    <div className={classes.testBoard}>
       {testType === "german-full" && (
         <GermanFullGame
           words={words}

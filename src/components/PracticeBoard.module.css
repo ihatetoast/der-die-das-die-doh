@@ -123,6 +123,15 @@
   text-align: center;
 }
 
+.testBoard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem;
+  background-color: var(--white);
+}
+
 @media screen and (min-width: 430px) {
   .practiceBoard h2 {
     font-size: 1.5rem;

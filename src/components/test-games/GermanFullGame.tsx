@@ -90,6 +90,7 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
     } else if (answerState === "skipped") {
       setMessage("Refresher: " + feedbackMsg);
       setTimeout(() => {
+        console.log("card: ", cardsToTest[0]);
         setCardsToTest((prev) => [...prev.slice(1), prev[0]]);
         setMessage("");
         setUserInputArticle("");
@@ -204,6 +205,7 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
     setCapReached(roundCap > 0 && attemptNumber >= roundCap);
 
     if (allEmpty) {
+      console.log("I skipped ", cardsToTest[0]);
       setAnswerState("skipped");
       return;
     }
