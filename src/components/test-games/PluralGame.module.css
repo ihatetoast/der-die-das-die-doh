@@ -61,7 +61,6 @@
 }
 
 .targetWord p {
-  text-align: center;
   font-size: 1.2rem;
 }
 
@@ -110,6 +109,19 @@
   /* background-color: var(--success); */
   color: var(--black);
 }
+
+.feedback {
+  margin-left: 10px;
+}
+
+.feedback.correctGer {
+  color: var(--success);
+}
+
+.feedback.incorrectGer {
+  color: var(--error);
+}
+
 /* TODO: FIX THE WIDTH SO MESSAGES DON'T MAKE IT JUMP  */
 .messageContainer {
   width: 100%;

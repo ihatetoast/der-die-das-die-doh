@@ -13,25 +13,30 @@ const SPECIAL_CHARACTERS: SpecialCharacter[] = [
 ];
 const SpecialCharacterButtons = ({
   inputRef,
+  disabled = false,
 }: {
   inputRef: React.RefObject<HTMLInputElement | null>;
+  disabled?: boolean;
 }) => {
   const insertChar = (char: string) => {
     if (!inputRef.current) return;
-
-    const selectionStart = inputRef.current.selectionStart ?? 0;
-    const selectionEnd = inputRef.current.selectionEnd ?? 0;
-    const value = inputRef.current.value;
+    const inputBox = inputRef.current;
+    const selectionStart = inputBox.selectionStart ?? 0;
+    const selectionEnd = inputBox.selectionEnd ?? 0;
+    const value = inputBox.value;
     // leave red squiggles until this ia actually used. fix then.
     const newValue =
       value.slice(0, selectionStart) + char + value.slice(selectionEnd);
 
-    inputRef.current.value = newValue;
-    inputRef.current.setSelectionRange(selectionStart + 1, selectionStart + 1);
-    inputRef.current.focus();
+    inputBox.value = newValue;
+    inputBox.setSelectionRange(selectionStart + 1, selectionStart + 1);
+    inputBox.focus();
   };
 
   useEffect(() => {
+    if (disabled) return;
+    if (!inputRef.current) return;
+    const inputBox = inputRef.current;
     const handleKeyDown = (e: KeyboardEvent) => {
       const umlaut = SPECIAL_CHARACTERS.find((char) => char.code === e.key);
       if (umlaut) {
@@ -40,9 +45,10 @@ const SpecialCharacterButtons = ({
       }
     };
 
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+    inputBox.addEventListener("keydown", handleKeyDown);
+    return () => inputBox.removeEventListener("keydown", handleKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [disabled]);
 
   return (
     <div className={classes.germanKeysCont}>
@@ -53,6 +59,7 @@ const SpecialCharacterButtons = ({
           aria-label={`insert ${char.char}`}
           onClick={() => insertChar(char.char)}
           className={classes.umlautBtn}
+          disabled={disabled}
         >
           {char.char}
         </button>

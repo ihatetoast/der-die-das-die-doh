@@ -6,6 +6,8 @@ import classes from "./PluralGame.module.css";
 import SpecialCharacterButtons from "../UI/SpecialCharacterButtons.tsx";
 import GameOver from "../UI/GameOver.tsx";
 
+const TIME_TO_NEXT_QUESTION = 3000;
+
 const PluralGame = ({ words, onSessionComplete }: GameProps) => {
   const {
     cardsToTest,
@@ -18,20 +20,43 @@ const PluralGame = ({ words, onSessionComplete }: GameProps) => {
     setMessage,
   } = useFlashcardLogic(words, "plural");
 
-  // const [message, setMessage] = useState<string>('');
   const [userInputPlural, setUserInputPlural] = useState<string>("");
 
   // special chars
   const inputRef = useRef<HTMLInputElement>(null);
+
   useEffect(() => {
     if (testState === "over") {
       onSessionComplete();
     }
   }, [testState, onSessionComplete]);
-  // pause for style change.
+
+  const currentCardId = cardsToTest[0]?.id; // for refocusing on new card
   useEffect(() => {
+    if (answerState === "waiting") {
+      inputRef.current?.focus();
+    }
+  }, [answerState, currentCardId, testState]);
+
+  useEffect(() => {
+    // pause for style change.
+    const feedbackMsg = `die ${cardsToTest[0]?.plural}`;
+    // don't count as wrong, but if user doesn't cap first letter, put a note in hint box reminding them.
+    const initial = userInputPlural.trim().charAt(0);
+    const usedLowercase = initial !== initial.toUpperCase();
+    let timer: ReturnType<typeof setTimeout> | undefined;
     if (answerState === "incorrect" || answerState === "correct") {
-      setTimeout(() => {
+      if (answerState === "incorrect") {
+        setMessage(`Refresher: ${feedbackMsg}`);
+      } else if (answerState === "correct" && usedLowercase) {
+        setMessage(
+          `${feedbackMsg} (Not 100% correct: remember to capitalize nouns in German.)`,
+        );
+      } else {
+        setMessage(feedbackMsg);
+      }
+
+      timer = setTimeout(() => {
         if (answerState === "correct") {
           setCardsToTest((prev) => prev.slice(1));
         } else {
@@ -40,17 +65,31 @@ const PluralGame = ({ words, onSessionComplete }: GameProps) => {
         setMessage("");
         setUserInputPlural("");
         setAnswerState("waiting");
-      }, 3000);
+      }, TIME_TO_NEXT_QUESTION);
+    } else if (answerState === "skipped") {
+      setMessage(`Refresher: ${feedbackMsg}`);
+      timer = setTimeout(() => {
+        setCardsToTest((prev) => [...prev.slice(1), prev[0]]);
+        setMessage("");
+        setUserInputPlural("");
+        setAnswerState("waiting");
+      }, TIME_TO_NEXT_QUESTION);
     }
+    return () => {
+      clearTimeout(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     answerState,
     setCardsToTest,
     setMessage,
     setUserInputPlural,
     setAnswerState,
+    cardsToTest,
   ]);
 
   const handleSubmit = () => {
+    if (answerState !== "waiting") return;
     if (userInputPlural.trim() === "") {
       setAnswerState("skipped");
       return;
@@ -68,13 +107,6 @@ const PluralGame = ({ words, onSessionComplete }: GameProps) => {
 
     const userAnswer = userInputPlural.trim().toLowerCase();
 
-    // don't count as wrong, but if user doesn't cap first letter, put a note in hint box reminding them.
-    const initial = userInputPlural.trim().charAt(0);
-    if (initial !== initial.toUpperCase()) {
-      setMessage(
-        `Remember: ${cardsToTest[0].plural}, not ${userInputPlural.trim()}`,
-      );
-    }
     if (userAnswer === correctAnswer) return true;
     return false;
   };
@@ -87,69 +119,9 @@ const PluralGame = ({ words, onSessionComplete }: GameProps) => {
           <h3>Provide the correct plural for the noun given.</h3>
           <p>
             <span className="highlight">Note:</span> Use ü or ä and not ue or
-            ae.
+            ae. Use the keyboard shortcuts or the buttons provided.
           </p>
-          <div>
-            <h3>Quick refresher</h3>
-            <div className={classes.pluralGrid}>
-              <div className={classes.pluralSignal}>-</div>
-              <div>das Fenster</div>
-              <div>die Fenster</div>
-              <div className={classes.pluralSignal}>¨-</div>
-              <div>der Bruder</div>
-              <div>
-                die Br<span className="highlight">ü</span>der
-              </div>
-              <div className={classes.pluralSignal}>-e</div>
-              <div>der Tisch</div>
-              <div>
-                die Tisch<span className="highlight">e</span>
-              </div>
-              <div className={classes.pluralSignal}>¨-e</div>
-              <div>der Stuhl</div>
-              <div>
-                die St<span className="highlight">ü</span>hl
-                <span className="highlight">e</span>
-              </div>
-              <div className={classes.pluralSignal}>-er</div>
-              <div>das Kind</div>
-              <div>
-                die Kind<span className="highlight">er</span>
-              </div>
-              <div className={classes.pluralSignal}>¨-er</div>
-              <div>das Buch</div>
-              <div>
-                die B<span className="highlight">ü</span>ch
-                <span className="highlight">er</span>
-              </div>
 
-              <div className={classes.pluralSignal}>-en</div>
-              <div>die Frau</div>
-              <div>
-                die Frau<span className="highlight">en</span>
-              </div>
-              <div className={classes.pluralSignal}>-n</div>
-              <div>die Lampe</div>
-              <div>
-                die Lampe<span className="highlight">n</span>
-              </div>
-              <div className={classes.pluralSignal}>-nen</div>
-              <div>die Studentin</div>
-              <div>
-                die Studentin<span className="highlight">nen</span>
-              </div>
-              <div className={classes.pluralSignal}>-s</div>
-              <div>das Handy</div>
-              <div>
-                die Handy<span className="highlight">s</span>
-              </div>
-            </div>
-          </div>
-          <p>
-            Look out for Greek or Latin exceptions like das Vis
-            <span className="highlight">a</span> / die Vis
-            <span className="highlight">um</span>.
-          </p>
           <p>When you're ready, click "Go!".</p>
           <button
             className={classes.startBtn}
@@ -168,15 +140,20 @@ const PluralGame = ({ words, onSessionComplete }: GameProps) => {
             </div>
             <div className={classes.targetWord}>
               <div className={classes.messageContainer}>
-                <p className={classes.message}>{message}</p>
+                <p>
+                  {cardsToTest[0].hasNoSingular
+                    ? "Plurale tantum, i.e. No singular"
+                    : `${cardsToTest[0].article} ${cardsToTest[0].noun}`}{" "}
+                  <span
+                    className={`
+                    ${classes.feedback}
+                     ${answerState === "correct" ? classes.correctGer : ""}
+                     ${answerState === "incorrect" ? classes.incorrectGer : ""}`.trim()}
+                  >
+                    {message}
+                  </span>
+                </p>
               </div>
-
-              {cardsToTest[0].hasNoSingular ? (
-                "Plurale tantum, i.e. No singular"
-              ) : (
-                <p>{`${cardsToTest[0].article} ${cardsToTest[0].noun}`}</p>
-              )}
-
               <div className={classes.pluralContainer}>
                 <span>die </span>
                 <input
@@ -184,10 +161,7 @@ const PluralGame = ({ words, onSessionComplete }: GameProps) => {
                   id="plural"
                   ref={inputRef}
                   value={userInputPlural}
-                  className={`
-                  ${classes.pluralAnswer} 
-                    ${classes[answerState]}
-                  `.trim()}
+                  className={classes.pluralAnswer}
                   placeholder="plural form"
                   onChange={(e) => setUserInputPlural(e.target.value)}
                   onKeyDown={(e) => {
@@ -195,10 +169,15 @@ const PluralGame = ({ words, onSessionComplete }: GameProps) => {
                       handleSubmit();
                     }
                   }}
+                  disabled={answerState !== "waiting"}
                 />
               </div>
 
-              <SpecialCharacterButtons inputRef={inputRef} />
+              <SpecialCharacterButtons
+                inputRef={inputRef}
+                disabled={answerState !== "waiting"}
+              />
+
               <button
                 disabled={answerState !== "waiting"}
                 onClick={handleSubmit}
@@ -215,9 +194,3 @@ const PluralGame = ({ words, onSessionComplete }: GameProps) => {
 };
 
 export default PluralGame;
-// todo: address if a user can submit (article and noun given) then add to input.
-// onKeyDown={(e) => {
-//   if (e.key === 'Enter' && canSubmit) {
-//     handleSubmit();
-//   }
-// }}

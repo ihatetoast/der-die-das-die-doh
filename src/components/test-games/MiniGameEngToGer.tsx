@@ -272,7 +272,10 @@ const MiniGameEngToGer = ({ words, onSessionComplete }: GameProps) => {
                     ${gerNounIsCorrect === false ? classes.incorrectGer : ""}
                   `.trim()}
               />
-              <SpecialCharacterButtons inputRef={inputRef} />
+              <SpecialCharacterButtons
+                inputRef={inputRef}
+                disabled={answerState !== "waiting"}
+              />
               <div className={classes.btnContainer}>
                 <button
                   onClick={handleSubmit}

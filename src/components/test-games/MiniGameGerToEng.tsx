@@ -5,11 +5,7 @@ import GameOver from "../UI/GameOver.tsx";
 import classes from "./Game.module.css";
 import { GameProps } from "../../types.ts";
 
-const MiniGameGerToEng = ({
-  words,
-  handleSetMode,
-  onSessionComplete,
-}: GameProps) => {
+const MiniGameGerToEng = ({ words, onSessionComplete }: GameProps) => {
   const {
     cardsToTest,
     setCardsToTest,
@@ -104,10 +100,7 @@ const MiniGameGerToEng = ({
       <h2>German-to-English Mini Test</h2>
       {testState === "waiting" && (
         <div className={classes.instructions}>
-          <h3>
-            You're given a noun in German. Write the English definition (in
-            singular).
-          </h3>
+          <h3>You're given a noun in German. Write the English definition.</h3>
           <p>
             <span className="highlight">Note:</span> Do not add modifiers such
             as "male" or "female" to answers, i.e. write "student", not "female
@@ -141,8 +134,8 @@ const MiniGameGerToEng = ({
             <div className={classes.originWord}>
               <h3>
                 {cardsToTest[0].hasNoSingular
-                  ? cardsToTest[0].plural
-                  : cardsToTest[0].noun}
+                  ? `${cardsToTest[0].plural} (pl)`
+                  : `${cardsToTest[0].article} ${cardsToTest[0].noun}`}
               </h3>
             </div>
 
@@ -154,7 +147,8 @@ const MiniGameGerToEng = ({
                     ? cardsToTest[0].eng
                     : message}
               </p>
-              <div>
+              <div className={classes.inputContainer}>
+                <span>the</span>
                 <input
                   autoFocus={testState === "active"}
                   type="text"

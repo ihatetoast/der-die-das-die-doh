@@ -107,7 +107,7 @@ h3 {
   gap: 0.5rem;
   flex-direction: column;
 }
-
+/* TODO: aspect-ratio: 1, width percentage and max-width at breakpoints on container. */
 .intro-images {
   width: 90%;
   margin: 0 auto 1rem;

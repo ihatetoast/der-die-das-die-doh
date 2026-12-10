@@ -10,6 +10,7 @@ import classes from "./GermanFullGame.module.css";
 import { GameProps } from "../../types.ts";
 // smart alec check: 3.
 const SKIP_BUDGET_PER_CARD = 3;
+const TIME_TO_NEXT_QUESTION = 3000;
 const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
   const {
     cardsToTest,
@@ -64,7 +65,7 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
       const endTimer = setTimeout(() => {
         setMessage("");
         setTestState("over");
-      }, 3000);
+      }, TIME_TO_NEXT_QUESTION);
       return () => clearTimeout(endTimer);
     }
     let feedbackMsg = `${hasNoSingular ? "" : `${targetArticle} ${targetWord}`} ${hasNoPlural ? "" : ` die ${targetPlural}`}`;
@@ -86,18 +87,17 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
         setUserInputNoun("");
         setUserInputPlural("");
         setAnswerState("waiting");
-      }, 3000);
+      }, TIME_TO_NEXT_QUESTION);
     } else if (answerState === "skipped") {
       setMessage("Refresher: " + feedbackMsg);
       setTimeout(() => {
-        console.log("card: ", cardsToTest[0]);
         setCardsToTest((prev) => [...prev.slice(1), prev[0]]);
         setMessage("");
         setUserInputArticle("");
         setUserInputNoun("");
         setUserInputPlural("");
         setAnswerState("waiting");
-      }, 3000);
+      }, TIME_TO_NEXT_QUESTION);
     }
   }, [
     answerState,
@@ -196,16 +196,12 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
   };
 
   const handleSubmit = () => {
-    console.log("cap check:", {
-      roundCount,
-    });
     if (!cardsToTest[0]) return;
     const attemptNumber = roundCount + 1;
     setRoundCount(attemptNumber);
     setCapReached(roundCap > 0 && attemptNumber >= roundCap);
 
     if (allEmpty) {
-      console.log("I skipped ", cardsToTest[0]);
       setAnswerState("skipped");
       return;
     }
@@ -332,7 +328,10 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
                     onChange={(e) => setUserInputNoun(e.target.value)}
                     className={classes.nounAnswer}
                   />
-                  <SpecialCharacterButtons inputRef={nounInputRef} />
+                  <SpecialCharacterButtons
+                    inputRef={nounInputRef}
+                    disabled={answerState !== "waiting"}
+                  />
                 </>
               )}
 
@@ -363,7 +362,10 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
                         }}
                       />
                     </div>
-                    <SpecialCharacterButtons inputRef={pluralInputRef} />
+                    <SpecialCharacterButtons
+                      inputRef={pluralInputRef}
+                      disabled={answerState !== "waiting"}
+                    />
                   </>
                 )}
               </div>
