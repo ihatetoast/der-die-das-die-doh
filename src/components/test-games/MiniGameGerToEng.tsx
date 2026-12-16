@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useFlashcardLogic } from "../../hooks/useFlashcardLogic.ts";
 import GameOver from "../UI/GameOver.tsx";
 
@@ -21,10 +21,24 @@ const MiniGameGerToEng = ({ words, onSessionComplete }: GameProps) => {
     answerState,
     setAnswerState,
   } = useFlashcardLogic(words, "ger-eng-mini");
+  //
+  useEffect(() => {
+    console.log(cardsToTest);
+  }, [cardsToTest]);
+  const inputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (testState === "over") {
+      onSessionComplete();
+    }
+  }, [testState, onSessionComplete]);
 
-  if (testState === "over") {
-    onSessionComplete();
-  }
+  const currentCardId = cardsToTest[0]?.id; // for refocusing on new card
+  useEffect(() => {
+    if (answerState === "waiting") {
+      inputRef.current?.focus();
+    }
+  }, [answerState, currentCardId, testState]);
+
   const evalAnswerEngNoun = (
     userInputNoun: string,
     targetWord: string,
@@ -34,7 +48,11 @@ const MiniGameGerToEng = ({ words, onSessionComplete }: GameProps) => {
 
     // Check for male female etc. in case they don't read directions.
     const genderModifiers = ["male", "female", "woman", "man", "girl", "boy"];
-    if (genderModifiers.some((mod) => userAnswer.includes(mod))) {
+    // but don't warn if actual english word is man, woman, boy, or girl
+    if (
+      !genderModifiers.includes(targetWord) &&
+      genderModifiers.some((mod) => userAnswer.includes(mod))
+    ) {
       setMessage("Did you add 'male' or 'female'? Just the noun!");
       return false;
     }
@@ -100,12 +118,10 @@ const MiniGameGerToEng = ({ words, onSessionComplete }: GameProps) => {
       <h2>German-to-English Mini Test</h2>
       {testState === "waiting" && (
         <div className={classes.instructions}>
-          <h3>You're given a noun in German. Write the English definition.</h3>
-          <p>
-            <span className="highlight">Note:</span> Do not add modifiers such
-            as "male" or "female" to answers, i.e. write "student", not "female
-            student".
-          </p>
+          <h3>
+            Given a German noun, enter the English noun in the space provided.
+          </h3>
+
           <p className={classes.hints}>
             Need help? <span className={classes.emoji}>➡</span> "Hint".{" "}
           </p>
@@ -114,9 +130,13 @@ const MiniGameGerToEng = ({ words, onSessionComplete }: GameProps) => {
             "Reveal?"
           </p>
           <p>
-            Words that were incorrect or required a hint will be returned to the
-            deck to review. When the deck is emptied (i.e., you got all correct
-            without hints), the test is over and you can return to home.
+            Incorrect or skipped words and words that required a hint will be
+            returned to the deck to review. The test is over when the deck is
+            empty.
+          </p>
+          <p>
+            <span className="highlight">Note:</span> Do not add modifiers such
+            as "male" or "female", i.e. write "student", not "female student".
           </p>
           <p>When you're ready, click "Go!".</p>
           <button
@@ -134,7 +154,7 @@ const MiniGameGerToEng = ({ words, onSessionComplete }: GameProps) => {
             <div className={classes.originWord}>
               <h3>
                 {cardsToTest[0].hasNoSingular
-                  ? `${cardsToTest[0].plural} (pl)`
+                  ? `${cardsToTest[0].article} ${cardsToTest[0].plural} (no singular)`
                   : `${cardsToTest[0].article} ${cardsToTest[0].noun}`}
               </h3>
             </div>
@@ -150,21 +170,19 @@ const MiniGameGerToEng = ({ words, onSessionComplete }: GameProps) => {
               <div className={classes.inputContainer}>
                 <span>the</span>
                 <input
-                  autoFocus={testState === "active"}
                   type="text"
                   id="word"
                   value={userInputNoun}
-                  className={`
-                  ${classes.nounAnswer} 
-                    ${classes[answerState]}
-                  `.trim()}
-                  placeholder="English word"
+                  ref={inputRef}
+                  className={classes.nounAnswer}
+                  placeholder="English noun"
                   onChange={(e) => setUserInputNoun(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       handleSubmit();
                     }
                   }}
+                  disabled={answerState !== "waiting"}
                 />
               </div>
 

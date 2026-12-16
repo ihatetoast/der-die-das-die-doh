@@ -8,8 +8,9 @@ import GameOver from "../UI/GameOver.tsx";
 import classes from "./GermanFullGame.module.css";
 
 import { GameProps } from "../../types.ts";
-// smart alec check: 3.
-const SKIP_BUDGET_PER_CARD = 3;
+// TOTAL_ATTEMPTS_MULTIPLIER number used to determine a cap to amount of chances.
+// 3 for larger test, 2 for minis.
+const TOTAL_ATTEMPTS_MULTIPLIER = 3;
 const TIME_TO_NEXT_QUESTION = 3000;
 const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
   const {
@@ -35,9 +36,9 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
 
   const [roundCount, setRoundCount] = useState(0);
   const [capReached, setCapReached] = useState(false);
-
   const [startingCount, setStartingCount] = useState(0);
-  const roundCap = startingCount * SKIP_BUDGET_PER_CARD;
+  const roundCap = startingCount * TOTAL_ATTEMPTS_MULTIPLIER;
+
   // special chars
   const nounInputRef = useRef<HTMLInputElement>(null);
   const pluralInputRef = useRef<HTMLInputElement>(null);
@@ -54,6 +55,8 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
     }
   }, [cardsToTest, startingCount]);
 
+  // TODO: change the der/die/das section and have focus return to der input
+
   // feedback effect
   useEffect(() => {
     // too many attempts; user needs to stop
@@ -68,6 +71,7 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
       }, TIME_TO_NEXT_QUESTION);
       return () => clearTimeout(endTimer);
     }
+
     let feedbackMsg = `${hasNoSingular ? "" : `${targetArticle} ${targetWord}`} ${hasNoPlural ? "" : ` die ${targetPlural}`}`;
     if (answerState === "incorrect" || answerState === "correct") {
       if (cardsToTest[0]?.genderPair) {
@@ -197,6 +201,7 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
 
   const handleSubmit = () => {
     if (!cardsToTest[0]) return;
+    // if (answerState !== "waiting") return; // check if this nec
     const attemptNumber = roundCount + 1;
     setRoundCount(attemptNumber);
     setCapReached(roundCap > 0 && attemptNumber >= roundCap);

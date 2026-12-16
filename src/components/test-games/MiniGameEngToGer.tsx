@@ -177,17 +177,20 @@ const MiniGameEngToGer = ({ words, onSessionComplete }: GameProps) => {
         <div className={classes.instructions}>
           <h3>
             Given an English noun, choose the appropriate article button and
-            enter the German noun translation space provided.
+            enter the German noun in the space provided.
           </h3>
 
-          <p>
-            If you need help, click "Hint" to get a scrambled version of the
-            German noun. Still stuck? Click "Reveal?" to get the answer.
+          <p className={classes.hints}>
+            Need help? <span className={classes.emoji}>➡</span> "Hint".{" "}
+          </p>
+          <p className={classes.hints}>
+            Still stuck?<span className={classes.emoji}>➡</span>
+            "Reveal?"
           </p>
           <p>
-            Incorrect words or words that were skipped or required a hint are
-            returned to the deck to review. When the deck is emptied, the test
-            is over.
+            Incorrect or skipped words and words that required a hint will be
+            returned to the deck to review. The test is over when the deck is
+            empty.
           </p>
           <p>
             <span className="highlight">Note:</span> Please use the umlaut and

@@ -360,6 +360,7 @@ export const TEST_VOCAB: VocabEntry[] = [
     hasNoPlural: false,
     weakMasculine: true,
     notes: {
+      otherEngDefinitions: "rabbit",
       weakMascHint: "Nouns ending in '-e' (people, animals)",
     },
     sentences: [

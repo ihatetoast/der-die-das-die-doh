@@ -3090,6 +3090,7 @@ export const VOCAB_COMPLETED_1: VocabEntry[] = [
     hasNoPlural: false,
     weakMasculine: true,
     notes: {
+      otherEngDefinitions: "rabbit",
       weakMascHint: "Nouns ending in '-e' (people, animals)",
     },
     sentences: [

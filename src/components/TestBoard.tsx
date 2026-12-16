@@ -40,7 +40,7 @@ const TestBoard = ({
     <div className={classes.testBoard}>
       {!testType && (
         <>
-          <h2>Test yourself</h2>
+          <h2>Test your knowledge</h2>
           <p>Challenge yourself by taking one of the tests below.</p>
         </>
       )}
@@ -89,13 +89,12 @@ const TestBoard = ({
       {!testType && (
         <section className={classes.testGrid}>
           <TestCard
-            title="Article Speed Round"
-            desc="Pick the correct article before the time is up."
-            deckSizeOptions={[5, 10, 20]}
-            testType="article"
+            title="English to German Full"
+            desc="Given the German word, write its plural"
+            deckSizeOptions={[5, 15, 25]}
+            testType="german-full"
             handleTestStart={handleTestButtonClick}
           />
-
           <TestCard
             title="German-to-English Mini"
             desc="Given the German word, write the English translation"
@@ -103,7 +102,6 @@ const TestBoard = ({
             testType="ger-eng-mini"
             handleTestStart={handleTestButtonClick}
           />
-
           <TestCard
             title="English-to-German Mini"
             desc="Given the English word, write the German translation"
@@ -111,7 +109,6 @@ const TestBoard = ({
             testType="eng-ger-mini"
             handleTestStart={handleTestButtonClick}
           />
-
           <TestCard
             title="Plural Mini"
             desc="Given the German word, write its plural"
@@ -121,16 +118,16 @@ const TestBoard = ({
           />
 
           <TestCard
-            title="English to German Full"
-            desc="Given the German word, write its plural"
-            deckSizeOptions={[5, 15, 25]}
-            testType="german-full"
+            title="Article Speed Round"
+            desc="Pick the correct article before the time's up."
+            deckSizeOptions={[5, 10, 20]}
+            testType="article"
             handleTestStart={handleTestButtonClick}
           />
 
           <TestCard
-            title="Spot the Weakling: Speed Round"
-            desc="Decide quickly if it's a weak masculine noun"
+            title="Weak Noun Speed Round"
+            desc="Decide if noun is weak before time's up."
             deckSizeOptions={[5, 10]}
             testType="weak-masc"
             handleTestStart={handleTestButtonClick}

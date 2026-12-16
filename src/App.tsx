@@ -72,7 +72,7 @@ function App() {
       const finalDeck = shuffle([...weakDeck, ...otherDeck]);
 
       deck = finalDeck.slice(0, size);
-    } else if (testType === "article" || testType === "ger-eng-mini") {
+    } else if (testType === "article") {
       const nounsWithSingulars = allShuffledDeck.filter(
         (n) => !n.hasNoSingular,
       );

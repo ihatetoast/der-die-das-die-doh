@@ -6,6 +6,9 @@ import classes from "./PluralGame.module.css";
 import SpecialCharacterButtons from "../UI/SpecialCharacterButtons.tsx";
 import GameOver from "../UI/GameOver.tsx";
 
+// TOTAL_ATTEMPTS_MULTIPLIER number used to determine a cap to amount of chances.
+// 3 for larger test, 2 for minis.
+const TOTAL_ATTEMPTS_MULTIPLIER = 2;
 const TIME_TO_NEXT_QUESTION = 3000;
 
 const PluralGame = ({ words, onSessionComplete }: GameProps) => {
@@ -21,6 +24,11 @@ const PluralGame = ({ words, onSessionComplete }: GameProps) => {
   } = useFlashcardLogic(words, "plural");
 
   const [userInputPlural, setUserInputPlural] = useState<string>("");
+
+  const [roundCount, setRoundCount] = useState(0);
+  const [capReached, setCapReached] = useState(false);
+  const [startingCount, setStartingCount] = useState(0);
+  const roundCap = startingCount * TOTAL_ATTEMPTS_MULTIPLIER;
 
   // special chars
   const inputRef = useRef<HTMLInputElement>(null);
@@ -39,7 +47,25 @@ const PluralGame = ({ words, onSessionComplete }: GameProps) => {
   }, [answerState, currentCardId, testState]);
 
   useEffect(() => {
-    // pause for style change.
+    if (startingCount === 0 && cardsToTest.length > 0) {
+      setStartingCount(cardsToTest.length);
+    }
+  }, [cardsToTest, startingCount]);
+
+  // feedback effect
+  useEffect(() => {
+    if (
+      capReached &&
+      (answerState === "incorrect" || answerState === "skipped")
+    ) {
+      setMessage("Max attempts reached.");
+      const endTimer = setTimeout(() => {
+        setMessage("");
+        setTestState("over");
+      }, TIME_TO_NEXT_QUESTION);
+      return () => clearTimeout(endTimer);
+    }
+
     const feedbackMsg = `die ${cardsToTest[0]?.plural}`;
     // don't count as wrong, but if user doesn't cap first letter, put a note in hint box reminding them.
     const initial = userInputPlural.trim().charAt(0);
@@ -90,6 +116,10 @@ const PluralGame = ({ words, onSessionComplete }: GameProps) => {
 
   const handleSubmit = () => {
     if (answerState !== "waiting") return;
+    const attemptNumber = roundCount + 1;
+    setRoundCount(attemptNumber);
+    setCapReached(roundCap > 0 && attemptNumber >= roundCap);
+
     if (userInputPlural.trim() === "") {
       setAnswerState("skipped");
       return;
@@ -136,7 +166,7 @@ const PluralGame = ({ words, onSessionComplete }: GameProps) => {
         <section className={classes.pluralGame}>
           <div className={classes.wordsContainer}>
             <div className={classes.originWord}>
-              <h3>English: the {cardsToTest[0].eng}</h3>
+              <h3>the {cardsToTest[0].eng}</h3>
             </div>
             <div className={classes.targetWord}>
               <div className={classes.messageContainer}>
