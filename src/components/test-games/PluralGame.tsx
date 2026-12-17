@@ -54,6 +54,7 @@ const PluralGame = ({ words, onSessionComplete }: GameProps) => {
 
   // feedback effect
   useEffect(() => {
+    // too many attempts; user needs to stop
     if (
       capReached &&
       (answerState === "incorrect" || answerState === "skipped")
@@ -67,10 +68,11 @@ const PluralGame = ({ words, onSessionComplete }: GameProps) => {
     }
 
     const feedbackMsg = `die ${cardsToTest[0]?.plural}`;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     // don't count as wrong, but if user doesn't cap first letter, put a note in hint box reminding them.
     const initial = userInputPlural.trim().charAt(0);
     const usedLowercase = initial !== initial.toUpperCase();
-    let timer: ReturnType<typeof setTimeout> | undefined;
+
     if (answerState === "incorrect" || answerState === "correct") {
       if (answerState === "incorrect") {
         setMessage(`Refresher: ${feedbackMsg}`);
@@ -81,7 +83,6 @@ const PluralGame = ({ words, onSessionComplete }: GameProps) => {
       } else {
         setMessage(feedbackMsg);
       }
-
       timer = setTimeout(() => {
         if (answerState === "correct") {
           setCardsToTest((prev) => prev.slice(1));

@@ -73,14 +73,29 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
     }
 
     let feedbackMsg = `${hasNoSingular ? "" : `${targetArticle} ${targetWord}`} ${hasNoPlural ? "" : ` die ${targetPlural}`}`;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    // don't count as wrong, but if user doesn't cap first letter, put a note in hint box reminding them.
+    const initialPlural = userInputPlural.trim().charAt(0);
+    const initialSingular = userInputNoun.trim().charAt(0);
+    const usedLowercase =
+      initialPlural !== initialPlural.toUpperCase() ||
+      initialSingular !== initialSingular.toUpperCase();
+
     if (answerState === "incorrect" || answerState === "correct") {
-      if (cardsToTest[0]?.genderPair) {
+      if (answerState === "incorrect") {
+        setMessage(`Refresher: ${feedbackMsg}`);
+      } else if (answerState === "correct" && cardsToTest[0]?.genderPair) {
         feedbackMsg =
           feedbackMsg +
           `\nOR ${cardsToTest[0].genderPair.article} ${cardsToTest[0].genderPair.singular} ${cardsToTest[0].genderPair.plural}`;
+      } else if (answerState === "correct" && usedLowercase) {
+        setMessage(
+          `${feedbackMsg} (Not 100% correct: remember to capitalize nouns in German.)`,
+        );
+      } else {
+        setMessage(feedbackMsg);
       }
-      setMessage(feedbackMsg);
-      setTimeout(() => {
+      timer = setTimeout(() => {
         if (answerState === "correct") {
           setCardsToTest((prev) => prev.slice(1));
         } else {
@@ -93,8 +108,8 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
         setAnswerState("waiting");
       }, TIME_TO_NEXT_QUESTION);
     } else if (answerState === "skipped") {
-      setMessage("Refresher: " + feedbackMsg);
-      setTimeout(() => {
+      setMessage(`Refresher: ${feedbackMsg}`);
+      timer = setTimeout(() => {
         setCardsToTest((prev) => [...prev.slice(1), prev[0]]);
         setMessage("");
         setUserInputArticle("");
@@ -103,6 +118,10 @@ const GermanFullGame = ({ words, onSessionComplete }: GameProps) => {
         setAnswerState("waiting");
       }, TIME_TO_NEXT_QUESTION);
     }
+    return () => {
+      clearTimeout(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     answerState,
     setAnswerState,
