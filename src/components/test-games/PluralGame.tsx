@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { GameProps } from "../../types.ts";
+import { TEST_NAMES } from "../../testNames.ts";
 import { useFlashcardLogic } from "../../hooks/useFlashcardLogic.ts";
 import classes from "./PluralGame.module.css";
 
@@ -144,7 +145,7 @@ const PluralGame = ({ words, onSessionComplete }: GameProps) => {
 
   return (
     <>
-      <h2>German Plural Mini Test</h2>
+      <h2>{TEST_NAMES["plural"].title}</h2>
       {testState === "waiting" && (
         <div className={classes.instructions}>
           <h3>Provide the correct plural for the noun given.</h3>

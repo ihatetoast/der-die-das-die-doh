@@ -5,14 +5,13 @@ import {
   VocabEntry,
   AnswerState,
   GameState,
-  GameProps,
+  TimedGameProps,
 } from "../../types";
 
 import classes from "./WeakMascGame.module.css";
 import Timer from "../Timer";
 import GameOver from "../UI/GameOver.tsx";
 
-const TIME_TO_GUESS = 5000;
 const TIME_TO_NEXT_QUESTION = 2000; // could collide w/ timeout of 500 but v rare. leave for now.
 const SKIP_BUDGET_PER_CARD = 1;
 
@@ -22,7 +21,7 @@ const getRevealLabel = (card: VocabEntry) => {
   return card.weakMasculine ? "weak" : "normal (i.e. strong)";
 };
 
-const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
+const WeakMascGame = ({ words, onSessionComplete, time }: TimedGameProps) => {
   const [cardsToTest, setCardsToTest] = useState<VocabEntry[]>([]);
   const [cardsToReview, setCardsToReview] = useState<VocabEntry[]>([]);
   const [answerState, setAnswerState] = useState<AnswerState>("waiting");
@@ -144,8 +143,8 @@ const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
             masculine, or not masculine at all (feminine or neuter).
           </h3>
           <p>
-            Don't be wishy-washy namby-pamby, Bambi. You have{" "}
-            {TIME_TO_GUESS / 1000} seconds.
+            Don't be wishy-washy namby-pamby, Bambi. You have {time / 1000}{" "}
+            seconds.
           </p>
           <p>
             Jung → Schwach (z.B. Ich sehe den Jung
@@ -168,7 +167,7 @@ const WeakMascGame = ({ words, onSessionComplete }: GameProps) => {
         <>
           <Timer
             key={presentation}
-            duration={TIME_TO_GUESS}
+            duration={time}
             answerState={answerState}
             onTimesUp={handleSkipped}
           />

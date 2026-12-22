@@ -5,8 +5,9 @@ import { ArticleType } from "../../types.ts";
 import SpecialCharacterButtons from "../UI/SpecialCharacterButtons.tsx";
 import GameOver from "../UI/GameOver.tsx";
 
-import classes from "./Game.module.css";
+import classes from "./MiniGame.module.css";
 import { GameProps } from "../../types.ts";
+import { TEST_NAMES } from "../../testNames.ts";
 
 const MiniGameEngToGer = ({ words, onSessionComplete }: GameProps) => {
   const {
@@ -172,7 +173,7 @@ const MiniGameEngToGer = ({ words, onSessionComplete }: GameProps) => {
 
   return (
     <>
-      <h2>English-to-German Mini Test</h2>
+      <h2>{TEST_NAMES["eng-ger-mini"].title}</h2>
       {testState === "waiting" && (
         <div className={classes.instructions}>
           <h3>

@@ -4,7 +4,6 @@
   align-items: center;
   gap: 0.25rem;
   padding: 1rem;
-  background-color: var(--white);
 }
 
 .testGrid {
@@ -26,7 +25,7 @@
 }
 
 .testCard h3 {
-  font-size: 1rem;
+  font-size: 1.25rem;
 }
 
 .gameCardBtnContainer {

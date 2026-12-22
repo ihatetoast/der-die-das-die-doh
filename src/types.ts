@@ -135,6 +135,9 @@ export type GameProps = {
   onSessionComplete: () => void;
 };
 
+// for the timed
+export type TimedGameProps = GameProps & { time: number };
+
 export type NoteWithType = {
   type: "weakMasc" | "misc" | "gender" | "plural" | "genitive";
   value: string;

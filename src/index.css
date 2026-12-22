@@ -60,7 +60,8 @@ button:hover {
 }
 
 h1,
-h2 {
+h2,
+h3 {
   font-family: var(--serif);
 }
 
@@ -149,10 +150,6 @@ ul {
 @media screen and (min-width: 768px) {
   :root {
     line-height: 1.5;
-  }
-
-  body {
-    font-size: 18px;
   }
 
   .intro-images .mode-image-container {

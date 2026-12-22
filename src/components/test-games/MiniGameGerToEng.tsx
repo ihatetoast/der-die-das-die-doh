@@ -2,8 +2,9 @@ import { useEffect, useRef } from "react";
 import { useFlashcardLogic } from "../../hooks/useFlashcardLogic.ts";
 import GameOver from "../UI/GameOver.tsx";
 
-import classes from "./Game.module.css";
+import classes from "./MiniGame.module.css";
 import { GameProps } from "../../types.ts";
+import { TEST_NAMES } from "../../testNames.ts";
 
 const MiniGameGerToEng = ({ words, onSessionComplete }: GameProps) => {
   const {
@@ -115,7 +116,7 @@ const MiniGameGerToEng = ({ words, onSessionComplete }: GameProps) => {
   };
   return (
     <>
-      <h2>German-to-English Mini Test</h2>
+      <h2>{TEST_NAMES["ger-eng-mini"].title}</h2>
       {testState === "waiting" && (
         <div className={classes.instructions}>
           <h3>

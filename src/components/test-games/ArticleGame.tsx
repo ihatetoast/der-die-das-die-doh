@@ -1,16 +1,21 @@
 import { useState, useEffect, useCallback } from "react";
 
-import { VocabEntry, AnswerState, GameState, GameProps } from "../../types";
+import {
+  VocabEntry,
+  AnswerState,
+  GameState,
+  TimedGameProps,
+} from "../../types";
+import { TEST_NAMES } from "../../testNames.ts";
 
 import classes from "./ArticleGame.module.css";
 import Timer from "../Timer";
 import GameOver from "../UI/GameOver.tsx";
 
-const TIME_TO_GUESS = 5000;
 const TIME_TO_NEXT_QUESTION = 2000; // could collide w/ timeout of 500 but v rare. leave for now.
 const SKIP_BUDGET_PER_CARD = 3;
 
-const ArticleGame = ({ words, onSessionComplete }: GameProps) => {
+const ArticleGame = ({ words, onSessionComplete, time }: TimedGameProps) => {
   const [cardsToTest, setCardsToTest] = useState<VocabEntry[]>([]);
   const [cardsToReview, setCardsToReview] = useState<VocabEntry[]>([]);
   const [answerState, setAnswerState] = useState<AnswerState>("waiting");
@@ -119,7 +124,7 @@ const ArticleGame = ({ words, onSessionComplete }: GameProps) => {
 
   return (
     <>
-      <h2>Article Speed Round</h2>
+      <h2>{TEST_NAMES["article"].title}</h2>
       {testState === "waiting" && (
         <div className={classes.instructions}>
           <h3>Given a German noun, pick the correct article. </h3>
@@ -148,7 +153,7 @@ const ArticleGame = ({ words, onSessionComplete }: GameProps) => {
         <>
           <Timer
             key={presentation}
-            duration={TIME_TO_GUESS}
+            duration={time}
             answerState={answerState}
             onTimesUp={handleSkipped}
           />
